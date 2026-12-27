@@ -9,16 +9,18 @@
     content="SKITHEVENTS is Jaipur's trusted hybrid event management startup built on safety, seamless coordination, and sustainability. Birthdays, weddings, college fests, and vendor coordination for every budget."
   />
   <meta name="theme-color" content="#090a10" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
 
-  <!-- Google Fonts: Playfair Display (luxury serif) + Plus Jakarta Sans (clean modern UI) -->
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans + Noto Sans Devanagari (for Hindi) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="platform.css" />
 </head>
 <body>
   <!-- Skip Link for Accessibility -->
@@ -30,22 +32,9 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-container">
       <a href="#home" class="brand-logo" aria-label="SKITHEVENTS Home">
-        <span class="brand-crest" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 3L31 18L18 33L5 18L18 3Z" stroke="url(#goldGrad)" stroke-width="1.6" />
-            <path d="M18 8.5L25.5 18L18 27.5L10.5 18L18 8.5Z" fill="url(#goldGradSoft)" stroke="url(#goldGrad)" stroke-width="0.9" />
-            <circle cx="18" cy="18" r="2.6" fill="#e5c16e" />
-            <defs>
-              <linearGradient id="goldGrad" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#f3d991" />
-                <stop offset="1" stop-color="#c99b3b" />
-              </linearGradient>
-              <linearGradient id="goldGradSoft" x1="10.5" y1="8.5" x2="25.5" y2="27.5" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#e5c16e" stop-opacity="0.28" />
-                <stop offset="1" stop-color="#7e22ce" stop-opacity="0.18" />
-              </linearGradient>
-            </defs>
-          </svg>
+        <span class="logo-mark-wrap" aria-hidden="true">
+          <img src="assets/logo.png" alt="SKITHEVENTS" class="logo-mark-img" />
+          <span class="logo-sheen"></span>
         </span>
         <span class="brand-wordmark">
           <span class="brand-name">SKITHEVENTS</span>
@@ -55,18 +44,31 @@
 
       <nav class="main-nav" aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="#home" class="nav-link active">Home</a></li>
-          <li><a href="#services" class="nav-link">Services</a></li>
-          <li><a href="#why-us" class="nav-link">Why Us</a></li>
-          <li><a href="#packages" class="nav-link">Packages</a></li>
-          <li><a href="#team" class="nav-link">About Team</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li><a href="#home" class="nav-link active" data-i18n="nav.home">Home</a></li>
+          <li><a href="#services" class="nav-link" data-i18n="nav.services">Services</a></li>
+          <li><a href="#packages" class="nav-link" data-i18n="nav.packages">Packages</a></li>
+          <li><a href="#gallery" class="nav-link" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a href="#reviews" class="nav-link" data-i18n="nav.reviews">Reviews</a></li>
+          <li><a href="#/budget-planner" class="nav-link" data-i18n="nav.planner">Budget Planner</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-gold btn-sm open-modal-btn" data-context="General Event Planning">
-          <span>Plan Your Event</span>
+        <!-- Compact Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Select Language">
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hinglish">Hinglish</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+        </div>
+
+        <div id="navAuthMount" class="nav-auth-mount">
+          <a href="#/login" class="btn btn-outline btn-sm nav-login-btn" data-i18n="nav.login">Login</a>
+        </div>
+
+        <button type="button" class="btn btn-gold btn-sm open-modal-btn" data-context="General Event Planning" data-source="hero_cta">
+          <span data-i18n="nav.cta">Plan Your Event</span>
           <span class="btn-circle-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
@@ -92,15 +94,26 @@
     <!-- Mobile Slide-Down Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
       <ul class="mobile-nav-links">
-        <li><a href="#home" class="mobile-nav-link">Home</a></li>
-        <li><a href="#services" class="mobile-nav-link">Services</a></li>
-        <li><a href="#why-us" class="mobile-nav-link">Why Us</a></li>
-        <li><a href="#packages" class="mobile-nav-link">Packages</a></li>
-        <li><a href="#team" class="mobile-nav-link">About Team</a></li>
-        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        <li><a href="#home" class="mobile-nav-link" data-i18n="nav.home">Home</a></li>
+        <li><a href="#services" class="mobile-nav-link" data-i18n="nav.services">Services</a></li>
+        <li><a href="#why-us" class="mobile-nav-link" data-i18n="nav.whyUs">Why Us</a></li>
+        <li><a href="#packages" class="mobile-nav-link" data-i18n="nav.packages">Packages</a></li>
+        <li><a href="#gallery" class="mobile-nav-link" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="#reviews" class="mobile-nav-link" data-i18n="nav.reviews">Reviews</a></li>
+        <li><a href="#/budget-planner" class="mobile-nav-link" data-i18n="nav.planner">Budget Planner</a></li>
+        <li><a href="#/dashboard" class="mobile-nav-link" data-i18n="nav.dashboard">Dashboard</a></li>
+        <li><a href="#/login" class="mobile-nav-link" id="mobileAuthLink" data-i18n="nav.login">Login</a></li>
+        <li><a href="#team" class="mobile-nav-link" data-i18n="nav.team">About Team</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a></li>
       </ul>
-      <button type="button" class="btn btn-gold btn-full open-modal-btn" data-context="Mobile Quick Inquiry">
-        <span>Plan Your Event</span>
+      <div class="lang-switcher lang-switcher-mobile" role="group" aria-label="Select Language">
+        <span class="lang-globe" aria-hidden="true">🌐</span>
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="hinglish">Hinglish</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+      </div>
+      <button type="button" class="btn btn-gold btn-full open-modal-btn" data-context="Mobile Quick Inquiry" data-source="hero_cta">
+        <span data-i18n="nav.cta">Plan Your Event</span>
         <span class="btn-circle-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14M13 6l6 6-6 6" />
@@ -124,22 +137,34 @@
         <div class="hero-overlay"></div>
         <div class="hero-glow hero-glow-purple"></div>
         <div class="hero-glow hero-glow-gold"></div>
+        <div class="hero-bokeh" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
       </div>
 
       <div class="container hero-content">
         <div class="hero-text reveal">
-          <span class="eyebrow-pill">
-            <span class="sparkle-dot" aria-hidden="true">✦</span>
-            PLAN • ORGANISE • CELEBRATE
-          </span>
+          <div class="hero-pill-row">
+            <span class="eyebrow-pill">
+              <span class="sparkle-dot" aria-hidden="true">✦</span>
+              <span data-i18n="hero.badge">PLAN • ORGANISE • CELEBRATE</span>
+            </span>
+            <a href="#reviews" class="hero-rating-pill" id="heroRatingPill" title="View client ratings and reviews">
+              <span class="star-gold" aria-hidden="true">★</span>
+              <strong id="heroAvgRating">4.8</strong>
+              <span class="rating-sep">/ 5</span>
+              <span class="rating-count" id="heroReviewCount">(4 reviews)</span>
+            </a>
+          </div>
 
-          <h1 class="hero-title">
+          <h1 class="hero-title" data-i18n-html="hero.titleHtml">
             One Platform.<br />
             <span class="gold-italic">Every Celebration.</span><br />
             Every Budget.
           </h1>
 
-          <p class="hero-subtitle">
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
             From planning to celebration, we make every event organized, memorable, and stress-free—backed by safety, seamless coordination, and sustainability.
           </p>
 
@@ -148,8 +173,9 @@
               type="button"
               class="btn btn-gold open-modal-btn"
               data-context="Free Consultation"
+              data-source="hero_cta"
             >
-              <span>Book a Free Consultation</span>
+              <span data-i18n="hero.ctaPrimary">Book a Free Consultation</span>
               <span class="btn-circle-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -158,7 +184,7 @@
             </button>
 
             <a href="#services" class="btn btn-outline">
-              <span>Explore Services</span>
+              <span data-i18n="hero.ctaSecondary">Explore Services</span>
               <span class="btn-circle-icon btn-circle-gold" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
@@ -177,8 +203,8 @@
               </svg>
             </div>
             <div>
-              <h2 class="badge-title">Jaipur's Trusted Hybrid Event Planners</h2>
-              <p class="badge-desc">Smart digital planning paired with hands-on on-ground execution.</p>
+              <h2 class="badge-title" data-i18n="hero.b1Title">Jaipur's Trusted Hybrid Event Planners</h2>
+              <p class="badge-desc" data-i18n="hero.b1Desc">Smart digital planning paired with hands-on on-ground execution.</p>
             </div>
           </div>
 
@@ -189,8 +215,8 @@
               </svg>
             </div>
             <div>
-              <h2 class="badge-title">100% Transparent Budgeting</h2>
-              <p class="badge-desc">Clear itemized estimates and zero hidden costs at every step.</p>
+              <h2 class="badge-title" data-i18n="hero.b2Title">100% Transparent Budgeting</h2>
+              <p class="badge-desc" data-i18n="hero.b2Desc">Clear itemized estimates and zero hidden costs at every step.</p>
             </div>
           </div>
 
@@ -202,8 +228,8 @@
               </svg>
             </div>
             <div>
-              <h2 class="badge-title">Medical &amp; Safety Ready</h2>
-              <p class="badge-desc">Dedicated first-aid kits, safety plans &amp; emergency support.</p>
+              <h2 class="badge-title" data-i18n="hero.b3Title">Medical &amp; Safety Ready</h2>
+              <p class="badge-desc" data-i18n="hero.b3Desc">Dedicated first-aid kits, safety plans &amp; emergency support.</p>
             </div>
           </div>
         </div>
@@ -216,9 +242,9 @@
     <section class="section services-section" id="services">
       <div class="container">
         <div class="section-heading reveal">
-          <span class="section-eyebrow">WHAT WE DO</span>
-          <h2 class="section-title">We Create. You Celebrate.</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="services.eyebrow">WHAT WE DO</span>
+          <h2 class="section-title" data-i18n="services.title">We Create. You Celebrate.</h2>
+          <p class="section-subtitle" data-i18n="services.subtitle">
             Select any celebration below to explore what we handle seamlessly under one roof in Jaipur.
           </p>
         </div>
@@ -671,6 +697,71 @@
     </section>
 
     <!-- =========================
+         5A. EVENT GALLERY SECTION (Module 01)
+    ========================== -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow" data-i18n="gallery.eyebrow">OUR WORK</span>
+          <h2 class="section-title" data-i18n="gallery.title">Event Gallery</h2>
+          <p class="section-subtitle" data-i18n="gallery.subtitle">
+            Browse curated celebrations crafted across Jaipur. Click any photo to view fullscreen or book a similar setup.
+          </p>
+        </div>
+
+        <div class="gallery-filters" role="tablist" aria-label="Filter Event Gallery" id="galleryFilters">
+          <button type="button" class="filter-tab active" data-gal-filter="all" data-i18n="gallery.all">All</button>
+          <button type="button" class="filter-tab" data-gal-filter="birthdays" data-i18n="gallery.birthdays">Birthdays</button>
+          <button type="button" class="filter-tab" data-gal-filter="weddings" data-i18n="gallery.weddings">Weddings &amp; Anniversaries</button>
+          <button type="button" class="filter-tab" data-gal-filter="college" data-i18n="gallery.college">College &amp; Social</button>
+        </div>
+
+        <div class="gallery-grid" id="eventGalleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- =========================
+         5B. CLIENT RATINGS & REVIEWS SECTION
+    ========================== -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow" data-i18n="reviews.eyebrow">CLIENT LOVE</span>
+          <h2 class="section-title" data-i18n="reviews.title">Client Ratings &amp; Reviews</h2>
+          <p class="section-subtitle" data-i18n="reviews.subtitle">
+            Real feedback from families, students, and hosts across Jaipur who celebrated with SKITHEVENTS.
+          </p>
+        </div>
+
+        <!-- Rating Summary + Breakdown Bars + Write Review CTA -->
+        <div class="reviews-summary-card reveal">
+          <div class="summary-score-block">
+            <span class="summary-big-score" id="avgRatingScore">4.8</span>
+            <div class="summary-stars" id="avgRatingStars" aria-label="Average rating">★★★★★</div>
+            <p class="summary-total" id="totalReviewsText">Based on 4 verified reviews</p>
+          </div>
+
+          <div class="summary-bars" id="ratingBars" aria-label="Star rating breakdown">
+            <!-- Dynamically populated by script.js -->
+          </div>
+
+          <div class="summary-cta">
+            <p class="summary-cta-text" data-i18n="reviews.ctaPrompt">Celebrated with us recently? Share your experience!</p>
+            <button type="button" class="btn btn-gold" id="openReviewModalBtn">
+              <span data-i18n="reviews.writeBtn">Write a Review / Rate Us</span>
+              <span class="btn-circle-icon" aria-hidden="true">★</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Review Cards Grid -->
+        <div class="reviews-grid" id="reviewsGrid" aria-live="polite">
+          <!-- Populated dynamically from Supabase with graceful fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
          6. MEET OUR TEAM SECTION
     ========================== -->
     <section class="section team-section" id="team">
@@ -945,17 +1036,9 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#home" class="brand-logo">
-          <span class="brand-crest" aria-hidden="true">
-            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M18 3L31 18L18 33L5 18L18 3Z" stroke="url(#goldGradFooter)" stroke-width="1.6" />
-              <circle cx="18" cy="18" r="2.6" fill="#e5c16e" />
-              <defs>
-                <linearGradient id="goldGradFooter" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#f3d991" />
-                  <stop offset="1" stop-color="#c99b3b" />
-                </linearGradient>
-              </defs>
-            </svg>
+          <span class="logo-mark-wrap" aria-hidden="true">
+            <img src="assets/logo.png" alt="SKITHEVENTS" class="logo-mark-img" />
+            <span class="logo-sheen"></span>
           </span>
           <span class="brand-wordmark">
             <span class="brand-name">SKITHEVENTS</span>
@@ -1040,24 +1123,31 @@
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close inquiry modal">×</button>
       <div class="modal-header">
-        <span class="section-eyebrow">QUICK INQUIRY</span>
-        <h2 id="modalTitle" class="modal-title">Plan Your Event with SKITHEVENTS</h2>
+        <div class="modal-brand-row">
+          <span class="logo-mark-wrap logo-mark-sm" aria-hidden="true">
+            <img src="assets/logo.png" alt="SKITHEVENTS" class="logo-mark-img" />
+            <span class="logo-sheen"></span>
+          </span>
+          <span class="section-eyebrow" style="margin-bottom:0" data-i18n="modal.eyebrow">QUICK INQUIRY</span>
+        </div>
+        <h2 id="modalTitle" class="modal-title" data-i18n="modal.title">Plan Your Event with SKITHEVENTS</h2>
         <p class="modal-subtitle" id="modalContextBadge">Tell us about your celebration and get a custom quote.</p>
       </div>
 
       <form id="modalInquiryForm" class="inquiry-form" novalidate>
         <input type="hidden" id="modalContextInput" name="context" value="General Event Planning" />
+        <input type="hidden" id="modalSourceInput" name="source" value="quick_modal" />
         <div class="form-grid">
           <div class="form-group">
-            <label for="modalName">Full Name <span class="req">*</span></label>
+            <label for="modalName"><span data-i18n="form.name">Full Name</span> <span class="req">*</span></label>
             <input type="text" id="modalName" name="name" placeholder="Your full name" required />
           </div>
           <div class="form-group">
-            <label for="modalPhone">Phone Number <span class="req">*</span></label>
+            <label for="modalPhone"><span data-i18n="form.phone">Phone Number</span> <span class="req">*</span></label>
             <input type="tel" id="modalPhone" name="phone" placeholder="+91 98765 43210" required />
           </div>
           <div class="form-group">
-            <label for="modalEventType">Event Type <span class="req">*</span></label>
+            <label for="modalEventType"><span data-i18n="form.eventType">Event Type</span> <span class="req">*</span></label>
             <select id="modalEventType" name="eventType" required>
               <option value="">Select event type</option>
               <option value="Birthday">Birthday</option>
@@ -1068,22 +1158,92 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="modalBudget">Expected Budget (in ₹)</label>
+            <label for="modalBudget" data-i18n="form.budget">Expected Budget (in ₹)</label>
             <input type="text" id="modalBudget" name="budget" placeholder="e.g., ₹50,000" />
           </div>
-          <div class="form-group form-group-full">
-            <label for="modalDate">Event Date</label>
+          <div class="form-group">
+            <label for="modalDate" data-i18n="form.date">Event Date</label>
             <input type="date" id="modalDate" name="eventDate" />
+          </div>
+          <div class="form-group">
+            <label for="modalLocation" data-i18n="form.location">Venue / Area (Jaipur)</label>
+            <input type="text" id="modalLocation" name="location" placeholder="e.g., Vaishali Nagar, Malviya Nagar" />
           </div>
         </div>
         <div class="form-error" id="modalFormError" role="alert" aria-live="polite"></div>
         <button type="submit" class="btn btn-gold btn-full">
-          <span>Continue to WhatsApp Quote</span>
+          <span data-i18n="modal.submit">Save Inquiry &amp; Request Quote</span>
           <span class="btn-circle-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </span>
+        </button>
+      </form>
+
+      <div class="form-success" id="modalFormSuccess" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3 data-i18n="modal.successTitle">Inquiry Saved!</h3>
+        <p class="ref-code-pill" id="modalRefCode">Ref: SKIT-0000</p>
+        <p id="modalSuccessSummary">Your inquiry has been saved securely in our system.</p>
+        <div class="success-actions">
+          <a id="modalWhatsAppLink" href="https://wa.me/919279269357" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            <span>Also Send on WhatsApp →</span>
+          </a>
+          <button type="button" class="btn btn-outline" id="modalDoneBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       WRITE A REVIEW MODAL
+  ========================== -->
+  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="reviewModalCloseBtn" aria-label="Close review modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow" data-i18n="reviews.modalEyebrow">SHARE YOUR EXPERIENCE</span>
+        <h2 id="reviewModalTitle" class="modal-title" data-i18n="reviews.modalTitle">Write a Review / Rate Us</h2>
+        <p class="modal-subtitle" data-i18n="reviews.modalSubtitle">Your feedback helps families and students across Jaipur choose with confidence.</p>
+      </div>
+
+      <form id="reviewForm" class="inquiry-form" novalidate>
+        <div class="form-group star-picker-group">
+          <label data-i18n="reviews.ratingLabel">Your Star Rating <span class="req">*</span></label>
+          <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Select 1 to 5 stars">
+            <button type="button" class="star-btn active" data-rating="1" aria-label="1 star">★</button>
+            <button type="button" class="star-btn active" data-rating="2" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn active" data-rating="5" aria-label="5 stars">★</button>
+          </div>
+          <input type="hidden" id="reviewRatingValue" value="5" />
+        </div>
+
+        <div class="form-grid" style="margin-top:0.85rem">
+          <div class="form-group">
+            <label for="reviewName"><span data-i18n="form.name">Full Name</span> <span class="req">*</span></label>
+            <input type="text" id="reviewName" placeholder="e.g., Priya Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="reviewEventType"><span data-i18n="form.eventType">Event Type</span> <span class="req">*</span></label>
+            <select id="reviewEventType" required>
+              <option value="Birthday">Birthday</option>
+              <option value="Wedding/Anniversary">Wedding/Anniversary</option>
+              <option value="College/Social">College/Social</option>
+              <option value="Corporate">Corporate</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group form-group-full">
+            <label for="reviewComment"><span data-i18n="reviews.feedbackLabel">Your Feedback</span> <span class="req">*</span></label>
+            <textarea id="reviewComment" rows="4" placeholder="Tell us what you loved about your event setup and coordination..." required></textarea>
+          </div>
+        </div>
+        <div class="form-error" id="reviewFormError" role="alert" aria-live="polite"></div>
+        <button type="submit" class="btn btn-gold btn-full">
+          <span data-i18n="reviews.submitBtn">Submit Review</span>
         </button>
       </form>
     </div>
@@ -1134,11 +1294,89 @@
         <button type="button" class="filter-tab" data-filter="premium" role="tab" aria-selected="false">
           ₹8,000+ <small>Premium / Grand</small> <span class="filter-count" data-count="premium">0</span>
         </button>
+        <button type="button" class="filter-tab filter-tab-custom" id="jumpToCustomBudgetBtn">
+          ✨ <span data-i18n="bday.customJump">Custom Budget?</span>
+        </button>
       </div>
 
       <!-- Scrollable Cards Grid -->
       <div class="setups-modal-body">
         <div class="setups-grid" id="setupsGrid"></div>
+
+        <!-- Prominent Custom Budget Panel inside Birthday Modal -->
+        <div class="custom-budget-card" id="customBudgetCard">
+          <div class="custom-budget-header">
+            <span class="section-eyebrow" data-i18n="bday.customEyebrow">TAILORED FOR YOU</span>
+            <h3 class="custom-budget-title" data-i18n="bday.customTitle">Have a Custom Budget? Tell Us!</h3>
+            <p class="custom-budget-subtitle" data-i18n="bday.customSubtitle">
+              Enter your exact budget in ₹ or select any setup above to auto-fill it here. We will customize decor, balloons, and lighting around your budget.
+            </p>
+          </div>
+
+          <form id="birthdayCustomBudgetForm" class="inquiry-form" novalidate>
+            <input type="hidden" id="bdaySelectedSetup" value="" />
+
+            <div class="quick-budget-row">
+              <span class="quick-budget-label" data-i18n="bday.quickLabel">Quick Budget:</span>
+              <button type="button" class="budget-chip" data-amount="2000">₹2,000</button>
+              <button type="button" class="budget-chip" data-amount="5000">₹5,000</button>
+              <button type="button" class="budget-chip" data-amount="10000">₹10,000</button>
+              <button type="button" class="budget-chip" data-amount="25000">₹25,000</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bdayCustomBudget"><span data-i18n="bday.budgetLabel">Your Custom Budget (₹)</span> <span class="req">*</span></label>
+                <input type="number" id="bdayCustomBudget" min="500" step="100" placeholder="e.g., 6000" required />
+              </div>
+              <div class="form-group">
+                <label for="bdaySetupPreview" data-i18n="bday.setupLabel">Selected Setup (Optional)</label>
+                <input type="text" id="bdaySetupPreview" placeholder="Custom Birthday Setup" readonly />
+              </div>
+              <div class="form-group">
+                <label for="bdayFullName"><span data-i18n="form.name">Full Name</span> <span class="req">*</span></label>
+                <input type="text" id="bdayFullName" placeholder="e.g., Rahul Sharma" required />
+              </div>
+              <div class="form-group">
+                <label for="bdayPhone"><span data-i18n="form.phone">Phone / WhatsApp Number</span> <span class="req">*</span></label>
+                <input type="tel" id="bdayPhone" placeholder="+91 98765 43210" required />
+              </div>
+              <div class="form-group">
+                <label for="bdayDate" data-i18n="form.date">Event Date</label>
+                <input type="date" id="bdayDate" />
+              </div>
+              <div class="form-group">
+                <label for="bdayLocation" data-i18n="form.location">Preferred Theme / Jaipur Area</label>
+                <input type="text" id="bdayLocation" placeholder="e.g., Malviya Nagar, Vaishali Nagar" />
+              </div>
+              <div class="form-group form-group-full">
+                <label for="bdayNotes" data-i18n="bday.notesLabel">Special Requests / Notes</label>
+                <textarea id="bdayNotes" rows="3" placeholder="Color preferences, age number, kids theme, neon message..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-error" id="bdayFormError" role="alert" aria-live="polite"></div>
+
+            <button type="submit" class="btn btn-gold btn-full">
+              <span data-i18n="bday.submitBtn">Save My Budget &amp; Request Callback</span>
+              <span class="btn-circle-icon" aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="form-success" id="bdayFormSuccess" hidden>
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h3 data-i18n="bday.successTitle">Budget Saved &amp; Callback Requested!</h3>
+            <p class="ref-code-pill" id="bdayRefCode">Ref: SKIT-0000</p>
+            <p id="bdaySuccessSummary"></p>
+            <div class="success-actions">
+              <a id="bdayWhatsAppLink" href="https://wa.me/919279269357" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                <span data-i18n="bday.waBtn">Also Send on WhatsApp →</span>
+              </a>
+              <button type="button" class="btn btn-outline" id="bdayResetBtn" data-i18n="bday.anotherBtn">Submit Another Budget</button>
+            </div>
+          </div>
+        </div>
+
         <p class="setups-note">
           * Starting prices are indicative for Jaipur city limits and include standard setup. Balloon colors, neon messages, cutouts &amp; themes can be fully customized to your budget.
         </p>
@@ -1207,6 +1445,13 @@
     <span class="whatsapp-tooltip">Chat with us</span>
   </a>
 
+  <!-- Platform SPA Overlay Container for #/login, #/signup, #/forgot-password, #/reset-password, #/profile, #/dashboard, #/book, #/budget-planner, #/admin -->
+  <div id="platformView" class="platform-view" hidden></div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
   <script src="script.js"></script>
+  <script src="platform.js"></script>
 </body>
 </html>
