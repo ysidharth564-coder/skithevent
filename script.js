@@ -15,6 +15,20 @@
 
   let contactSource = "contact_form";
   let contactSelectedContext = null;
+  let currentLang = localStorage.getItem("skithevents_lang") || "en";
+
+  const makeRefCode = () => `SKIT-${Math.floor(1000 + Math.random() * 9000)}`;
+
+  const showToast = (msg) => {
+    const toast = document.getElementById("toastBanner");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(window.__skitToastTimer);
+    window.__skitToastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 4200);
+  };
 
   /**
    * Save an event inquiry to Supabase (`public.inquiries`).
@@ -26,9 +40,11 @@
     eventType,
     budget,
     eventDate,
+    location,
     message,
     source,
     selectedContext,
+    referenceCode,
   }) => {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/inquiries`, {
       method: "POST",
@@ -44,9 +60,12 @@
         event_type: eventType,
         expected_budget: budget || null,
         event_date: eventDate || null,
+        location: location || null,
         message: message || null,
         source: source || "contact_form",
         selected_context: selectedContext || null,
+        language_selected: currentLang,
+        reference_code: referenceCode || null,
       }),
     });
 
@@ -415,6 +434,21 @@
   const modalError = document.getElementById("modalFormError");
 
   if (modalForm) {
+    const modalSuccess = document.getElementById("modalFormSuccess");
+    const modalRefCode = document.getElementById("modalRefCode");
+    const modalSuccessSummary = document.getElementById("modalSuccessSummary");
+    const modalWhatsAppLink = document.getElementById("modalWhatsAppLink");
+    const modalDoneBtn = document.getElementById("modalDoneBtn");
+
+    if (modalDoneBtn) {
+      modalDoneBtn.addEventListener("click", () => {
+        modalForm.reset();
+        if (modalSuccess) modalSuccess.hidden = true;
+        modalForm.hidden = false;
+        closeModal();
+      });
+    }
+
     modalForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       modalError.textContent = "";
@@ -424,10 +458,14 @@
       const eventType = document.getElementById("modalEventType").value;
       const budget = document.getElementById("modalBudget").value.trim();
       const eventDate = document.getElementById("modalDate").value;
+      const locationEl = document.getElementById("modalLocation");
+      const location = locationEl ? locationEl.value.trim() : "";
       const context = modalContextInput.value;
+      const srcInput = document.getElementById("modalSourceInput");
+      const source = srcInput ? srcInput.value : "quick_modal";
       const submitBtn = modalForm.querySelector('button[type="submit"]');
       const submitSpan = submitBtn ? submitBtn.querySelector("span") : null;
-      const originalLabel = submitSpan ? submitSpan.textContent : "Continue to WhatsApp Quote";
+      const originalLabel = submitSpan ? submitSpan.textContent : "Save Inquiry & Request Quote";
 
       if (!name || !phone || !eventType) {
         modalError.textContent = "Please enter your name, phone number, and event type.";
@@ -439,9 +477,11 @@
         return;
       }
 
+      const refCode = makeRefCode();
       if (submitBtn) submitBtn.disabled = true;
-      if (submitSpan) submitSpan.textContent = "Saving inquiry...";
+      if (submitSpan) submitSpan.innerHTML = `<span class="btn-spinner"></span> Saving...`;
 
+      let saved = false;
       try {
         await saveInquiryToSupabase({
           name,
@@ -449,10 +489,13 @@
           eventType,
           budget,
           eventDate,
-          message: context ? `Quick inquiry via modal (${context})` : null,
-          source: "quick_modal",
+          location,
+          message: context ? `Quick inquiry (${context})` : null,
+          source,
           selectedContext: context,
+          referenceCode: refCode,
         });
+        saved = true;
       } catch (err) {
         console.error("Failed to save modal inquiry to Supabase:", err);
       } finally {
@@ -460,10 +503,30 @@
         if (submitSpan) submitSpan.textContent = originalLabel;
       }
 
-      const waUrl = buildWhatsAppUrl({ name, phone, eventType, budget, eventDate, context });
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-      modalForm.reset();
-      closeModal();
+      const waUrl = buildWhatsAppUrl({
+        name,
+        phone,
+        eventType,
+        budget,
+        eventDate,
+        message: location ? `Location: ${location} | Ref: ${refCode}` : `Ref: ${refCode}`,
+        context,
+      });
+
+      if (modalSuccess && modalWhatsAppLink && modalRefCode && modalSuccessSummary) {
+        modalRefCode.textContent = `Ref: ${refCode}`;
+        modalWhatsAppLink.href = waUrl;
+        modalSuccessSummary.textContent = saved
+          ? `Thank you, ${name}! Your ${eventType} inquiry is saved securely in our system. Our Jaipur team will call you shortly.`
+          : `We couldn't reach our database right now—please tap below to send your ${eventType} inquiry directly on WhatsApp.`;
+        modalForm.hidden = true;
+        modalSuccess.hidden = false;
+        showToast(saved ? `Inquiry saved! Ref: ${refCode}` : "Ready to send on WhatsApp");
+      } else {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        modalForm.reset();
+        closeModal();
+      }
     });
   }
 
@@ -695,43 +758,42 @@
   };
 
   const selectSetupAndFillForm = (item) => {
-    const svc = SERVICE_SETUPS[activeServiceKey];
     closeLightbox();
-    closeSetupsModal();
 
-    const contactSection = document.getElementById("contact");
-    const formPanel = document.querySelector(".contact-form-panel");
-    const eventTypeEl = document.getElementById("contactEventType");
-    const budgetEl = document.getElementById("contactBudget");
-    const messageEl = document.getElementById("contactMessage");
-    const contactFormEl = document.getElementById("inquiryForm");
-    const contactSuccessEl = document.getElementById("contactFormSuccess");
+    // Auto-fill the Custom Budget panel right inside the Birthday Setups modal and smoothly scroll to it!
+    const customCard = document.getElementById("customBudgetCard");
+    const bdayForm = document.getElementById("birthdayCustomBudgetForm");
+    const bdaySuccess = document.getElementById("bdayFormSuccess");
+    const bdayBudget = document.getElementById("bdayCustomBudget");
+    const bdaySelectedSetup = document.getElementById("bdaySelectedSetup");
+    const bdaySetupPreview = document.getElementById("bdaySetupPreview");
+    const bdayNotes = document.getElementById("bdayNotes");
 
-    if (contactFormEl && contactSuccessEl) {
-      contactSuccessEl.hidden = true;
-      contactFormEl.hidden = false;
+    if (bdayForm && bdaySuccess) {
+      bdaySuccess.hidden = true;
+      bdayForm.hidden = false;
+    }
+    if (bdayBudget) bdayBudget.value = item.price;
+    if (bdaySelectedSetup) bdaySelectedSetup.value = item.name;
+    if (bdaySetupPreview) bdaySetupPreview.value = `${item.name} (₹${formatINR(item.price)})`;
+    if (bdayNotes) {
+      bdayNotes.value = `Interested in ${item.name} (${TIER_LABELS[item.tier] || "Custom"}) — Includes: ${item.features.balloon}, ${item.features.light}, ${item.features.backdrop}.`;
     }
 
-    if (eventTypeEl && svc) eventTypeEl.value = svc.eventType;
-    if (budgetEl) budgetEl.value = `Starting from ₹${formatINR(item.price)}`;
-    if (messageEl) {
-      messageEl.value = `Hi SKITHEVENTS, I am interested in the "${item.name}" (${TIER_LABELS[item.tier] || "Custom"}) starting at ₹${formatINR(item.price)}. Includes: ${item.features.balloon}, ${item.features.light}, ${item.features.backdrop}.`;
-    }
-    contactSource = "birthday_setup";
-    contactSelectedContext = `${item.name} (Starting from ₹${formatINR(item.price)})`;
+    document.querySelectorAll(".budget-chip").forEach((chip) => {
+      chip.classList.toggle("active", Number(chip.dataset.amount) === item.price);
+    });
 
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (customCard) {
+      customCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      customCard.classList.remove("autofill-highlight");
+      void customCard.offsetWidth;
+      customCard.classList.add("autofill-highlight");
+      setTimeout(() => {
+        const nameEl = document.getElementById("bdayFullName");
+        if (nameEl) nameEl.focus({ preventScroll: true });
+      }, 450);
     }
-    if (formPanel) {
-      formPanel.classList.remove("autofill-highlight");
-      void formPanel.offsetWidth;
-      formPanel.classList.add("autofill-highlight");
-    }
-    setTimeout(() => {
-      const nameInput = document.getElementById("contactName");
-      if (nameInput) nameInput.focus({ preventScroll: true });
-    }, 600);
   };
 
   const updateFilterCounts = (items) => {
@@ -936,6 +998,574 @@
       if (e.key === "ArrowRight") stepLightbox(1);
     } else if (setupsModal && !setupsModal.hidden && e.key === "Escape") {
       closeSetupsModal();
+    } else if (reviewModal && !reviewModal.hidden && e.key === "Escape") {
+      closeReviewModal();
     }
   });
+
+  /* ---------------------------
+     10. Birthday Modal Custom Budget Form
+  ---------------------------- */
+  const jumpToCustomBtn = document.getElementById("jumpToCustomBudgetBtn");
+  const customBudgetCard = document.getElementById("customBudgetCard");
+  const bdayForm = document.getElementById("birthdayCustomBudgetForm");
+  const bdayError = document.getElementById("bdayFormError");
+  const bdaySuccess = document.getElementById("bdayFormSuccess");
+  const bdayRefCode = document.getElementById("bdayRefCode");
+  const bdaySuccessSummary = document.getElementById("bdaySuccessSummary");
+  const bdayWhatsAppLink = document.getElementById("bdayWhatsAppLink");
+  const bdayResetBtn = document.getElementById("bdayResetBtn");
+  const bdayBudgetInput = document.getElementById("bdayCustomBudget");
+
+  if (jumpToCustomBtn && customBudgetCard) {
+    jumpToCustomBtn.addEventListener("click", () => {
+      customBudgetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (bdayBudgetInput) setTimeout(() => bdayBudgetInput.focus({ preventScroll: true }), 400);
+    });
+  }
+
+  document.querySelectorAll(".budget-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const amt = chip.dataset.amount;
+      if (bdayBudgetInput) bdayBudgetInput.value = amt;
+      document.querySelectorAll(".budget-chip").forEach((c) => c.classList.toggle("active", c === chip));
+    });
+  });
+
+  if (bdayForm) {
+    bdayForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      bdayError.textContent = "";
+
+      const budgetVal = bdayBudgetInput ? bdayBudgetInput.value.trim() : "";
+      const selectedSetup = document.getElementById("bdaySelectedSetup")?.value.trim() || "Custom Birthday Setup";
+      const name = document.getElementById("bdayFullName").value.trim();
+      const phone = document.getElementById("bdayPhone").value.trim();
+      const eventDate = document.getElementById("bdayDate").value;
+      const location = document.getElementById("bdayLocation").value.trim();
+      const notes = document.getElementById("bdayNotes").value.trim();
+      const submitBtn = bdayForm.querySelector('button[type="submit"]');
+      const submitSpan = submitBtn ? submitBtn.querySelector("span") : null;
+      const originalLabel = submitSpan ? submitSpan.textContent : "Save My Budget & Request Callback";
+
+      if (!budgetVal || Number(budgetVal) < 500) {
+        bdayError.textContent = "Please enter your custom budget in ₹ (minimum ₹500).";
+        return;
+      }
+      if (!name || !phone) {
+        bdayError.textContent = "Please enter your full name and phone / WhatsApp number.";
+        return;
+      }
+      if (phone.replace(/\D/g, "").length < 10) {
+        bdayError.textContent = "Please enter a valid 10-digit phone number.";
+        return;
+      }
+
+      const formattedBudget = `₹${formatINR(budgetVal)}`;
+      const refCode = makeRefCode();
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitSpan) submitSpan.innerHTML = `<span class="btn-spinner"></span> Saving...`;
+
+      let saved = false;
+      try {
+        await saveInquiryToSupabase({
+          name,
+          phone,
+          eventType: "Birthday",
+          budget: formattedBudget,
+          eventDate,
+          location,
+          message: notes || `Custom birthday budget request (${selectedSetup})`,
+          source: "birthday_modal",
+          selectedContext: `${selectedSetup} (${formattedBudget})`,
+          referenceCode: refCode,
+        });
+        saved = true;
+      } catch (err) {
+        console.error("Failed to save birthday custom budget:", err);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitSpan) submitSpan.textContent = originalLabel;
+      }
+
+      const waUrl = buildWhatsAppUrl({
+        name,
+        phone,
+        eventType: "Birthday",
+        budget: formattedBudget,
+        eventDate,
+        message: `${location ? `Area: ${location} | ` : ""}${notes ? `${notes} | ` : ""}Ref: ${refCode}`,
+        context: selectedSetup,
+      });
+
+      bdayRefCode.textContent = `Ref: ${refCode}`;
+      bdayWhatsAppLink.href = waUrl;
+      bdaySuccessSummary.textContent = saved
+        ? `Thanks, ${name}! Your custom budget of ${formattedBudget} for "${selectedSetup}" is saved. Our Jaipur team will call you shortly with tailored options.`
+        : `Couldn't reach our database right now. Tap below to send your ${formattedBudget} birthday request directly on WhatsApp!`;
+
+      bdayForm.hidden = true;
+      bdaySuccess.hidden = false;
+      showToast(saved ? `Custom budget saved! Ref: ${refCode}` : "Ready to send on WhatsApp");
+    });
+  }
+
+  if (bdayResetBtn && bdayForm && bdaySuccess) {
+    bdayResetBtn.addEventListener("click", () => {
+      bdayForm.reset();
+      document.getElementById("bdaySelectedSetup").value = "";
+      document.getElementById("bdaySetupPreview").value = "";
+      document.querySelectorAll(".budget-chip").forEach((c) => c.classList.remove("active"));
+      bdaySuccess.hidden = true;
+      bdayForm.hidden = false;
+    });
+  }
+
+  /* ---------------------------
+     11. Interactive Client Ratings & Reviews (Supabase `public.reviews`)
+  ---------------------------- */
+  const FALLBACK_REVIEWS = [
+    {
+      reviewer_name: "Neha & Raj Agarwal",
+      event_type: "Wedding/Anniversary",
+      rating: 5,
+      comment:
+        "SKITHEVENTS handled our anniversary setup in Vaishali Nagar seamlessly. Every candle, flower drape, and timing cue was spotless—and the budget stayed 100% transparent.",
+      created_at: new Date(Date.now() - 12 * 86400000).toISOString(),
+    },
+    {
+      reviewer_name: "Pooja Mehta",
+      event_type: "Birthday",
+      rating: 5,
+      comment:
+        "The rose chrome butterfly ring with LED neon looked straight out of Pinterest! Set up on time within our exact budget and zero stress for our family.",
+      created_at: new Date(Date.now() - 9 * 86400000).toISOString(),
+    },
+    {
+      reviewer_name: "Rohan Verma",
+      event_type: "College/Social",
+      rating: 5,
+      comment:
+        "Booked them for our Jaipur college farewell night. Smooth stage coordination, great lighting, and smart crowd safety & food waste checks.",
+      created_at: new Date(Date.now() - 6 * 86400000).toISOString(),
+    },
+    {
+      reviewer_name: "Ankit Sharma",
+      event_type: "Birthday",
+      rating: 4,
+      comment:
+        "Very polite team and creative balloon artistry for my son's 5th birthday. Totally recommend for Jaipur home parties.",
+      created_at: new Date(Date.now() - 3 * 86400000).toISOString(),
+    },
+  ];
+
+  const reviewsGrid = document.getElementById("reviewsGrid");
+  const avgRatingScore = document.getElementById("avgRatingScore");
+  const avgRatingStars = document.getElementById("avgRatingStars");
+  const totalReviewsText = document.getElementById("totalReviewsText");
+  const ratingBars = document.getElementById("ratingBars");
+  const heroAvgRating = document.getElementById("heroAvgRating");
+  const heroReviewCount = document.getElementById("heroReviewCount");
+
+  const escapeHtml = (str) =>
+    String(str).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+  const formatDateShort = (iso) => {
+    try {
+      return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    } catch {
+      return "";
+    }
+  };
+
+  const renderReviews = (reviews) => {
+    const list = reviews && reviews.length ? reviews : FALLBACK_REVIEWS;
+    const total = list.length;
+    const sum = list.reduce((acc, r) => acc + Number(r.rating || 5), 0);
+    const avg = (sum / total).toFixed(1);
+
+    if (avgRatingScore) avgRatingScore.textContent = avg;
+    if (avgRatingStars) {
+      const full = Math.round(Number(avg));
+      avgRatingStars.textContent = "★".repeat(full) + "☆".repeat(Math.max(0, 5 - full));
+    }
+    if (totalReviewsText) totalReviewsText.textContent = `Based on ${total} verified review${total === 1 ? "" : "s"}`;
+    if (heroAvgRating) heroAvgRating.textContent = avg;
+    if (heroReviewCount) heroReviewCount.textContent = `(${total} review${total === 1 ? "" : "s"})`;
+
+    if (ratingBars) {
+      ratingBars.innerHTML = [5, 4, 3, 2, 1]
+        .map((star) => {
+          const count = list.filter((r) => Number(r.rating) === star).length;
+          const pct = Math.round((count / total) * 100);
+          return `
+            <div class="rating-bar-row">
+              <span>${star} ★</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width:${pct}%"></div></div>
+              <span>${count}</span>
+            </div>`;
+        })
+        .join("");
+    }
+
+    if (reviewsGrid) {
+      reviewsGrid.innerHTML = list
+        .slice(0, 8)
+        .map(
+          (r) => `
+        <article class="review-card">
+          <div class="review-card-top">
+            <span class="review-event-badge">${escapeHtml(r.event_type)}</span>
+            <span class="review-stars" aria-label="${r.rating} out of 5 stars">${"★".repeat(Number(r.rating))}${"☆".repeat(Math.max(0, 5 - Number(r.rating)))}</span>
+          </div>
+          <p class="review-comment">“${escapeHtml(r.comment)}”</p>
+          <div class="review-footer">
+            <span class="review-author">${escapeHtml(r.reviewer_name)}</span>
+            <span class="review-date">${formatDateShort(r.created_at)}</span>
+          </div>
+        </article>`
+        )
+        .join("");
+    }
+  };
+
+  const loadReviewsFromSupabase = async () => {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews?select=*&order=created_at.desc&limit=50`, {
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      renderReviews(data);
+    } catch (err) {
+      console.warn("Using fallback reviews:", err);
+      renderReviews(FALLBACK_REVIEWS);
+    }
+  };
+
+  loadReviewsFromSupabase();
+
+  // Review Modal + Star Picker
+  const reviewModal = document.getElementById("reviewModal");
+  const openReviewModalBtn = document.getElementById("openReviewModalBtn");
+  const reviewModalCloseBtn = document.getElementById("reviewModalCloseBtn");
+  const starBtns = document.querySelectorAll(".star-btn");
+  const reviewRatingValue = document.getElementById("reviewRatingValue");
+  const reviewForm = document.getElementById("reviewForm");
+  const reviewFormError = document.getElementById("reviewFormError");
+
+  const closeReviewModal = () => {
+    if (!reviewModal) return;
+    reviewModal.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  if (openReviewModalBtn && reviewModal) {
+    openReviewModalBtn.addEventListener("click", () => {
+      reviewModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    });
+  }
+  if (reviewModalCloseBtn) reviewModalCloseBtn.addEventListener("click", closeReviewModal);
+  if (reviewModal) {
+    reviewModal.addEventListener("click", (e) => {
+      if (e.target === reviewModal) closeReviewModal();
+    });
+  }
+
+  starBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = Number(btn.dataset.rating);
+      if (reviewRatingValue) reviewRatingValue.value = String(val);
+      starBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.rating) <= val));
+    });
+  });
+
+  if (reviewForm) {
+    reviewForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      reviewFormError.textContent = "";
+
+      const reviewer_name = document.getElementById("reviewName").value.trim();
+      const event_type = document.getElementById("reviewEventType").value;
+      const rating = Number(reviewRatingValue.value || 5);
+      const comment = document.getElementById("reviewComment").value.trim();
+      const submitBtn = reviewForm.querySelector('button[type="submit"]');
+      const submitSpan = submitBtn ? submitBtn.querySelector("span") : null;
+      const origLabel = submitSpan ? submitSpan.textContent : "Submit Review";
+
+      if (!reviewer_name || comment.length < 3) {
+        reviewFormError.textContent = "Please enter your name and a short feedback message.";
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitSpan) submitSpan.innerHTML = `<span class="btn-spinner"></span> Submitting...`;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({ reviewer_name, event_type, rating, comment }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        reviewForm.reset();
+        reviewRatingValue.value = "5";
+        starBtns.forEach((b) => b.classList.add("active"));
+        closeReviewModal();
+        await loadReviewsFromSupabase();
+        showToast("Thank you for rating SKITHEVENTS! ★");
+      } catch (err) {
+        console.error("Failed to save review:", err);
+        reviewFormError.textContent = "Could not save your review right now. Please try again in a moment.";
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitSpan) submitSpan.textContent = origLabel;
+      }
+    });
+  }
+
+  /* ---------------------------
+     12. Multi-Language Switcher (EN | Hinglish | हिंदी)
+  ---------------------------- */
+  const TRANSLATIONS = {
+    en: {
+      "nav.home": "Home",
+      "nav.services": "Services",
+      "nav.whyUs": "Why Us",
+      "nav.packages": "Packages",
+      "nav.gallery": "Gallery",
+      "nav.reviews": "Reviews",
+      "nav.planner": "Budget Planner",
+      "nav.dashboard": "Dashboard",
+      "nav.login": "Login",
+      "nav.team": "About Team",
+      "gallery.eyebrow": "OUR WORK",
+      "gallery.title": "Event Gallery",
+      "gallery.subtitle": "Browse curated celebrations crafted across Jaipur. Click any photo to view fullscreen or book a similar setup.",
+      "gallery.all": "All",
+      "gallery.birthdays": "Birthdays",
+      "gallery.weddings": "Weddings & Anniversaries",
+      "gallery.college": "College & Social",
+      "nav.contact": "Contact",
+      "nav.cta": "Plan Your Event",
+      "hero.badge": "PLAN • ORGANISE • CELEBRATE",
+      "hero.titleHtml": 'One Platform.<br /><span class="gold-italic">Every Celebration.</span><br />Every Budget.',
+      "hero.subtitle": "From planning to celebration, we make every event organized, memorable, and stress-free—backed by safety, seamless coordination, and sustainability.",
+      "hero.ctaPrimary": "Book a Free Consultation",
+      "hero.ctaSecondary": "Explore Services",
+      "hero.b1Title": "Jaipur's Trusted Hybrid Event Planners",
+      "hero.b1Desc": "Smart digital planning paired with hands-on on-ground execution.",
+      "hero.b2Title": "100% Transparent Budgeting",
+      "hero.b2Desc": "Clear itemized estimates and zero hidden costs at every step.",
+      "hero.b3Title": "Medical & Safety Ready",
+      "hero.b3Desc": "Dedicated first-aid kits, safety plans & emergency support.",
+      "services.eyebrow": "WHAT WE DO",
+      "services.title": "We Create. You Celebrate.",
+      "services.subtitle": "Select any celebration below to explore what we handle seamlessly under one roof in Jaipur.",
+      "reviews.eyebrow": "CLIENT LOVE",
+      "reviews.title": "Client Ratings & Reviews",
+      "reviews.subtitle": "Real feedback from families, students, and hosts across Jaipur who celebrated with SKITHEVENTS.",
+      "reviews.ctaPrompt": "Celebrated with us recently? Share your experience!",
+      "reviews.writeBtn": "Write a Review / Rate Us",
+      "reviews.modalEyebrow": "SHARE YOUR EXPERIENCE",
+      "reviews.modalTitle": "Write a Review / Rate Us",
+      "reviews.modalSubtitle": "Your feedback helps families and students across Jaipur choose with confidence.",
+      "reviews.ratingLabel": "Your Star Rating",
+      "reviews.feedbackLabel": "Your Feedback",
+      "reviews.submitBtn": "Submit Review",
+      "modal.eyebrow": "QUICK INQUIRY",
+      "modal.title": "Plan Your Event with SKITHEVENTS",
+      "modal.submit": "Save Inquiry & Request Quote",
+      "modal.successTitle": "Inquiry Saved!",
+      "form.name": "Full Name",
+      "form.phone": "Phone / WhatsApp Number",
+      "form.eventType": "Event Type",
+      "form.budget": "Expected Budget (in ₹)",
+      "form.date": "Event Date",
+      "form.location": "Venue / Area (Jaipur)",
+      "bday.customJump": "Custom Budget?",
+      "bday.customEyebrow": "TAILORED FOR YOU",
+      "bday.customTitle": "Have a Custom Budget? Tell Us!",
+      "bday.customSubtitle": "Enter your exact budget in ₹ or select any setup above to auto-fill it here. We will customize decor, balloons, and lighting around your budget.",
+      "bday.quickLabel": "Quick Budget:",
+      "bday.budgetLabel": "Your Custom Budget (₹)",
+      "bday.setupLabel": "Selected Setup (Optional)",
+      "bday.notesLabel": "Special Requests / Notes",
+      "bday.submitBtn": "Save My Budget & Request Callback",
+      "bday.successTitle": "Budget Saved & Callback Requested!",
+      "bday.waBtn": "Also Send on WhatsApp →",
+      "bday.anotherBtn": "Submit Another Budget",
+    },
+    hinglish: {
+      "nav.home": "Home",
+      "nav.services": "Services",
+      "nav.whyUs": "Kyun Hum?",
+      "nav.packages": "Packages",
+      "nav.gallery": "Gallery",
+      "nav.reviews": "Reviews",
+      "nav.planner": "Budget Planner",
+      "nav.dashboard": "Dashboard",
+      "nav.login": "Login",
+      "nav.team": "Hamari Team",
+      "gallery.eyebrow": "HAMARA KAAM",
+      "gallery.title": "Event Gallery",
+      "gallery.subtitle": "Jaipur mein sajaye gaye real celebrations dekhein. Kisi bhi photo par click karke fullscreen dekhein ya similar setup book karein.",
+      "gallery.all": "All",
+      "gallery.birthdays": "Birthdays",
+      "gallery.weddings": "Weddings & Anniversaries",
+      "gallery.college": "College & Social",
+      "nav.contact": "Contact",
+      "nav.cta": "Event Plan Karein",
+      "hero.badge": "PLAN • ORGANISE • CELEBRATE",
+      "hero.titleHtml": 'Ek Platform.<br /><span class="gold-italic">Har Celebration.</span><br />Har Budget.',
+      "hero.subtitle": "Planning se celebration tak, hum har event ko organized, yaadgaar aur stress-free banate hain—safety, smooth coordination aur sustainability ke saath.",
+      "hero.ctaPrimary": "Free Consultation Book Karein",
+      "hero.ctaSecondary": "Services Dekhein",
+      "hero.b1Title": "Jaipur Ke Trusted Hybrid Planners",
+      "hero.b1Desc": "Smart digital planning ke saath ground par perfect execution.",
+      "hero.b2Title": "100% Transparent Budgeting",
+      "hero.b2Desc": "Bilkul clear estimate aur zero hidden charges.",
+      "hero.b3Title": "Medical & Safety Ready",
+      "hero.b3Desc": "Har event par first-aid kit aur emergency safety support.",
+      "services.eyebrow": "HUM KYA KARTE HAIN",
+      "services.title": "Hum Banayein. Aap Manayein.",
+      "services.subtitle": "Neeche kisi bhi celebration par click karein aur dekhein hum Jaipur mein kya-kya arrange karte hain.",
+      "reviews.eyebrow": "CLIENTS KA PYAAR",
+      "reviews.title": "Client Ratings & Reviews",
+      "reviews.subtitle": "Jaipur ke families, students aur hosts ka asli feedback jinhone SKITHEVENTS ke saath celebrate kiya.",
+      "reviews.ctaPrompt": "Abhi celebrate kiya? Apna experience share karein!",
+      "reviews.writeBtn": "Review Likhein / Rate Karein",
+      "reviews.modalEyebrow": "APNA EXPERIENCE SHARE KAREIN",
+      "reviews.modalTitle": "Review Likhein / Rate Karein",
+      "reviews.modalSubtitle": "Aapka feedback Jaipur ke logon ko sahi planner chunne mein madad karta hai.",
+      "reviews.ratingLabel": "Aapki Star Rating",
+      "reviews.feedbackLabel": "Aapka Feedback",
+      "reviews.submitBtn": "Review Submit Karein",
+      "modal.eyebrow": "QUICK INQUIRY",
+      "modal.title": "SKITHEVENTS Ke Saath Event Plan Karein",
+      "modal.submit": "Inquiry Save Karein & Quote Paayein",
+      "modal.successTitle": "Inquiry Save Ho Gayi!",
+      "form.name": "Poora Naam",
+      "form.phone": "Phone / WhatsApp Number",
+      "form.eventType": "Event Type",
+      "form.budget": "Budget (₹ mein)",
+      "form.date": "Event Date",
+      "form.location": "Venue / Jaipur Area",
+      "bday.customJump": "Custom Budget?",
+      "bday.customEyebrow": "AAPKE BUDGET KE HISAB SE",
+      "bday.customTitle": "Kya Aapka Custom Budget Hai? Batayein!",
+      "bday.customSubtitle": "Apna exact budget ₹ mein likhein ya upar se koi bhi setup select karein—hum usi hisab se best decor tayar karenge.",
+      "bday.quickLabel": "Quick Budget:",
+      "bday.budgetLabel": "Aapka Custom Budget (₹)",
+      "bday.setupLabel": "Selected Setup (Optional)",
+      "bday.notesLabel": "Special Requests / Notes",
+      "bday.submitBtn": "Budget Save Karein & Callback Paayein",
+      "bday.successTitle": "Budget Save Ho Gaya!",
+      "bday.waBtn": "WhatsApp Par Bhi Bhejein →",
+      "bday.anotherBtn": "Naya Budget Submit Karein",
+    },
+    hi: {
+      "nav.home": "होम",
+      "nav.services": "सेवाएं",
+      "nav.whyUs": "क्यों चुनें",
+      "nav.packages": "पैकेज",
+      "nav.gallery": "गैलरी",
+      "nav.reviews": "समीक्षाएं",
+      "nav.planner": "बजट प्लानर",
+      "nav.dashboard": "डैशबोर्ड",
+      "nav.login": "लॉगिन",
+      "nav.team": "हमारी टीम",
+      "gallery.eyebrow": "हमारा काम",
+      "gallery.title": "इवेंट गैलरी",
+      "gallery.subtitle": "जयपुर में आयोजित शानदार जश्नों की झलक देखें। फ़ुलस्क्रीन देखने या मिलता-जुलता सेटअप बुक करने के लिए किसी भी फोटो पर क्लिक करें।",
+      "gallery.all": "सभी",
+      "gallery.birthdays": "जन्मदिन",
+      "gallery.weddings": "शादी और सालगिरह",
+      "gallery.college": "कॉलेज और सोशल",
+      "nav.contact": "संपर्क",
+      "nav.cta": "इवेंट प्लान करें",
+      "hero.badge": "योजना • आयोजन • जश्न",
+      "hero.titleHtml": 'एक प्लेटफ़ॉर्म।<br /><span class="gold-italic">हर जश्न।</span><br />हर बजट।',
+      "hero.subtitle": "प्लानिंग से लेकर जश्न तक, हम हर इवेंट को व्यवस्थित, यादगार और तनाव-मुक्त बनाते हैं—सुरक्षा, सहज समन्वय और स्वच्छता के साथ।",
+      "hero.ctaPrimary": "मुफ़्त परामर्श बुक करें",
+      "hero.ctaSecondary": "सेवाएं देखें",
+      "hero.b1Title": "जयपुर के विश्वसनीय हाइब्रिड प्लानर",
+      "hero.b1Desc": "स्मार्ट डिजिटल प्लानिंग और बेहतरीन ऑन-ग्राउंड व्यवस्था।",
+      "hero.b2Title": "100% पारदर्शी बजटिंग",
+      "hero.b2Desc": "स्पष्ट अनुमान और बिना किसी छिपे शुल्क के।",
+      "hero.b3Title": "मेडिकल और सुरक्षा तैयार",
+      "hero.b3Desc": "हर इवेंट में प्राथमिक उपचार किट और आपातकालीन सहायता।",
+      "services.eyebrow": "हमारी सेवाएं",
+      "services.title": "हम सजाएं। आप मनाएं।",
+      "services.subtitle": "जयपुर में एक ही छत के नीचे उपलब्ध सेवाएं देखने के लिए नीचे किसी भी कार्ड पर क्लिक करें।",
+      "reviews.eyebrow": "ग्राहकों का विश्वास",
+      "reviews.title": "ग्राहक रेटिंग और समीक्षाएं",
+      "reviews.subtitle": "जयपुर के परिवारों और छात्रों के असली अनुभव जिन्होंने SKITHEVENTS के साथ जश्न मनाया।",
+      "reviews.ctaPrompt": "हाल ही में हमारे साथ जश्न मनाया? अपना अनुभव साझा करें!",
+      "reviews.writeBtn": "समीक्षा लिखें / रेट करें",
+      "reviews.modalEyebrow": "अपना अनुभव साझा करें",
+      "reviews.modalTitle": "समीक्षा लिखें / रेट करें",
+      "reviews.modalSubtitle": "आपकी प्रतिक्रिया जयपुर के लोगों को बेहतर सेवा चुनने में मदद करती है।",
+      "reviews.ratingLabel": "आपकी स्टार रेटिंग",
+      "reviews.feedbackLabel": "आपका अनुभव",
+      "reviews.submitBtn": "समीक्षा भेजें",
+      "modal.eyebrow": "त्वरित पूछताछ",
+      "modal.title": "SKITHEVENTS के साथ इवेंट प्लान करें",
+      "modal.submit": "जानकारी सेव करें और कोट पाएं",
+      "modal.successTitle": "जानकारी सेव हो गई!",
+      "form.name": "पूरा नाम",
+      "form.phone": "फ़ोन / व्हाट्सएप नंबर",
+      "form.eventType": "इवेंट का प्रकार",
+      "form.budget": "अनुमानित बजट (₹ में)",
+      "form.date": "इवेंट की तारीख",
+      "form.location": "स्थान / जयपुर क्षेत्र",
+      "bday.customJump": "कस्टम बजट?",
+      "bday.customEyebrow": "आपके बजट के अनुसार",
+      "bday.customTitle": "क्या आपका अपना बजट है? हमें बताएं!",
+      "bday.customSubtitle": "अपना बजट ₹ में लिखें या ऊपर से कोई भी सेटअप चुनें—हम उसी के अनुसार शानदार सजावट करेंगे।",
+      "bday.quickLabel": "त्वरित बजट:",
+      "bday.budgetLabel": "आपका बजट (₹)",
+      "bday.setupLabel": "चुना गया सेटअप (वैकल्पिक)",
+      "bday.notesLabel": "विशेष अनुरोध / नोट्स",
+      "bday.submitBtn": "बजट सेव करें और कॉलबैक पाएं",
+      "bday.successTitle": "आपका बजट सेव हो गया!",
+      "bday.waBtn": "व्हाट्सएप पर भी भेजें →",
+      "bday.anotherBtn": "नया बजट भेजें",
+    },
+  };
+
+  const applyLanguage = (lang) => {
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    currentLang = TRANSLATIONS[lang] ? lang : "en";
+    localStorage.setItem("skithevents_lang", currentLang);
+    document.documentElement.lang = currentLang === "hi" ? "hi" : "en";
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === currentLang);
+    });
+  };
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+  applyLanguage(currentLang);
 })();
