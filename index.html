@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKITHEVENTS — One Platform. Every Celebration. Every Budget. | Jaipur</title>
+  <meta
+    name="description"
+    content="SKITHEVENTS is Jaipur's trusted hybrid event management startup built on safety, seamless coordination, and sustainability. Birthdays, weddings, college fests, and vendor coordination for every budget."
+  />
+  <meta name="theme-color" content="#090a10" />
+
+  <!-- Google Fonts: Playfair Display (luxury serif) + Plus Jakarta Sans (clean modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- =========================
+       1. STICKY NAVBAR
+  ========================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="SKITHEVENTS Home">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 3L31 18L18 33L5 18L18 3Z" stroke="url(#goldGrad)" stroke-width="1.6" />
+            <path d="M18 8.5L25.5 18L18 27.5L10.5 18L18 8.5Z" fill="url(#goldGradSoft)" stroke="url(#goldGrad)" stroke-width="0.9" />
+            <circle cx="18" cy="18" r="2.6" fill="#e5c16e" />
+            <defs>
+              <linearGradient id="goldGrad" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f3d991" />
+                <stop offset="1" stop-color="#c99b3b" />
+              </linearGradient>
+              <linearGradient id="goldGradSoft" x1="10.5" y1="8.5" x2="25.5" y2="27.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e5c16e" stop-opacity="0.28" />
+                <stop offset="1" stop-color="#7e22ce" stop-opacity="0.18" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">SKITHEVENTS</span>
+          <span class="brand-tagline">PLAN • ORGANISE • CELEBRATE</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#why-us" class="nav-link">Why Us</a></li>
+          <li><a href="#packages" class="nav-link">Packages</a></li>
+          <li><a href="#team" class="nav-link">About Team</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-gold btn-sm open-modal-btn" data-context="General Event Planning">
+          <span>Plan Your Event</span>
+          <span class="btn-circle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#services" class="mobile-nav-link">Services</a></li>
+        <li><a href="#why-us" class="mobile-nav-link">Why Us</a></li>
+        <li><a href="#packages" class="mobile-nav-link">Packages</a></li>
+        <li><a href="#team" class="mobile-nav-link">About Team</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <button type="button" class="btn btn-gold btn-full open-modal-btn" data-context="Mobile Quick Inquiry">
+        <span>Plan Your Event</span>
+        <span class="btn-circle-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================
+         2. HERO SECTION
+    ========================== -->
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/hero-jaipur-event.jpg"
+          alt="Luxury candlelit Indian celebration venue in Jaipur with chandeliers and floral drapes"
+          class="hero-bg-img"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-glow hero-glow-purple"></div>
+        <div class="hero-glow hero-glow-gold"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-text reveal">
+          <span class="eyebrow-pill">
+            <span class="sparkle-dot" aria-hidden="true">✦</span>
+            PLAN • ORGANISE • CELEBRATE
+          </span>
+
+          <h1 class="hero-title">
+            One Platform.<br />
+            <span class="gold-italic">Every Celebration.</span><br />
+            Every Budget.
+          </h1>
+
+          <p class="hero-subtitle">
+            From planning to celebration, we make every event organized, memorable, and stress-free—backed by safety, seamless coordination, and sustainability.
+          </p>
+
+          <div class="hero-cta-group">
+            <button
+              type="button"
+              class="btn btn-gold open-modal-btn"
+              data-context="Free Consultation"
+            >
+              <span>Book a Free Consultation</span>
+              <span class="btn-circle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </button>
+
+            <a href="#services" class="btn btn-outline">
+              <span>Explore Services</span>
+              <span class="btn-circle-icon btn-circle-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Highlight Badges Strip -->
+        <div class="hero-badges reveal" role="list" aria-label="SKITHEVENTS Key Highlights">
+          <div class="hero-badge-card" role="listitem">
+            <div class="badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="badge-title">Jaipur's Trusted Hybrid Event Planners</h2>
+              <p class="badge-desc">Smart digital planning paired with hands-on on-ground execution.</p>
+            </div>
+          </div>
+
+          <div class="hero-badge-card" role="listitem">
+            <div class="badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="badge-title">100% Transparent Budgeting</h2>
+              <p class="badge-desc">Clear itemized estimates and zero hidden costs at every step.</p>
+            </div>
+          </div>
+
+          <div class="hero-badge-card" role="listitem">
+            <div class="badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12h6M12 9v6" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="badge-title">Medical &amp; Safety Ready</h2>
+              <p class="badge-desc">Dedicated first-aid kits, safety plans &amp; emergency support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         3. OUR SERVICES SECTION
+    ========================== -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">WHAT WE DO</span>
+          <h2 class="section-title">We Create. You Celebrate.</h2>
+          <p class="section-subtitle">
+            Select any celebration below to explore what we handle seamlessly under one roof in Jaipur.
+          </p>
+        </div>
+
+        <div class="services-grid" role="tablist" aria-label="Our Event Services">
+          <!-- Card 1: Birthday Celebrations -->
+          <article
+            class="service-card active reveal"
+            data-service="birthday"
+            tabindex="0"
+            role="tab"
+            aria-selected="true"
+            aria-controls="service-spotlight"
+          >
+            <div class="service-card-glow" aria-hidden="true"></div>
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+                  <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+                  <path d="M2 21h20" />
+                  <path d="M7 8v3M12 8v3M17 8v3" />
+                  <path d="M7 4h.01M12 4h.01M17 4h.01" />
+                </svg>
+              </span>
+              <h3 class="service-title">Birthday Celebrations</h3>
+              <p class="service-desc">
+                Theme-based birthday parties, creative balloon decoration, and customized setups.
+              </p>
+            </div>
+            <div class="service-card-media">
+              <img src="assets/service-birthday.jpg" alt="Creative luxury balloon decoration for birthday celebration" loading="lazy" />
+              <div class="service-media-fade"></div>
+              <span class="service-card-tag service-card-tag-cta">Explore 12 Setups &amp; Prices →</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Wedding & Anniversary Events -->
+          <article
+            class="service-card reveal"
+            data-service="wedding"
+            tabindex="0"
+            role="tab"
+            aria-selected="false"
+            aria-controls="service-spotlight"
+          >
+            <div class="service-card-glow" aria-hidden="true"></div>
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="14" r="5" />
+                  <circle cx="15" cy="10" r="5" />
+                  <path d="M12 2l1 2-1 2-1-2 1-2z" />
+                </svg>
+              </span>
+              <h3 class="service-title">Wedding &amp; Anniversary Events</h3>
+              <p class="service-desc">
+                End-to-end wedding planning support, anniversary decor, and special celebration arrangements.
+              </p>
+            </div>
+            <div class="service-card-media">
+              <img src="assets/service-wedding.jpg" alt="Elegant Indian wedding floral mandap and candlelit decor in Jaipur" loading="lazy" />
+              <div class="service-media-fade"></div>
+              <span class="service-card-tag">Royal &amp; Intimate Setups</span>
+            </div>
+          </article>
+
+          <!-- Card 3: College & Social Events -->
+          <article
+            class="service-card reveal"
+            data-service="college"
+            tabindex="0"
+            role="tab"
+            aria-selected="false"
+            aria-controls="service-spotlight"
+          >
+            <div class="service-card-glow" aria-hidden="true"></div>
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <h3 class="service-title">College &amp; Social Events</h3>
+              <p class="service-desc">
+                College festivals, farewell parties, and cultural celebrations.
+              </p>
+            </div>
+            <div class="service-card-media">
+              <img src="assets/service-college.jpg" alt="Vibrant Indian college festival stage with warm gold and violet lights" loading="lazy" />
+              <div class="service-media-fade"></div>
+              <span class="service-card-tag">Fests, Farewells &amp; Culture</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Vendor & Catering Coordination -->
+          <article
+            class="service-card reveal"
+            data-service="vendor"
+            tabindex="0"
+            role="tab"
+            aria-selected="false"
+            aria-controls="service-spotlight"
+          >
+            <div class="service-card-glow" aria-hidden="true"></div>
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                  <path d="M7 2v20" />
+                  <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                </svg>
+              </span>
+              <h3 class="service-title">Vendor &amp; Catering Coordination</h3>
+              <p class="service-desc">
+                Centralized management of venues, catering, photography, and decor under one roof.
+              </p>
+            </div>
+            <div class="service-card-media">
+              <img src="assets/service-catering.jpg" alt="Luxury banquet dining table setup with candles and flowers" loading="lazy" />
+              <div class="service-media-fade"></div>
+              <span class="service-card-tag">One Roof. Zero Hassle.</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Dynamic Interactive Spotlight Bar -->
+        <div class="service-spotlight reveal" id="service-spotlight" role="tabpanel" aria-live="polite">
+          <div class="spotlight-content">
+            <span class="spotlight-label" id="spotlightLabel">SELECTED SERVICE • BIRTHDAY CELEBRATIONS</span>
+            <h3 class="spotlight-title" id="spotlightTitle">Creative, Theme-Based Birthday Experiences</h3>
+            <p class="spotlight-desc" id="spotlightDesc">
+              From vibrant organic balloon arches and neon backdrops to cake tables, kids' activity zones, and return gifts—we craft joyful birthdays for every age and budget.
+            </p>
+            <ul class="spotlight-list" id="spotlightList">
+              <li>Customized themes &amp; balloon artistry</li>
+              <li>Lighting, backdrops &amp; photo booths</li>
+              <li>Cake, snacks &amp; entertainment coordination</li>
+            </ul>
+          </div>
+          <div class="spotlight-action">
+            <button
+              type="button"
+              class="btn btn-gold open-modal-btn"
+              id="spotlightCtaBtn"
+              data-context="Birthday"
+            >
+              <span>Request Birthday Quote</span>
+              <span class="btn-circle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Metrics Strip -->
+    <section class="metrics-strip" aria-label="Core Brand Pillars">
+      <div class="container metrics-grid">
+        <div class="metric-item reveal">
+          <span class="metric-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <div>
+            <strong class="metric-value">Safety First</strong>
+            <span class="metric-label">Medical &amp; Emergency Ready</span>
+          </div>
+        </div>
+
+        <div class="metric-item reveal">
+          <span class="metric-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+          </span>
+          <div>
+            <strong class="metric-value">On-Time</strong>
+            <span class="metric-label">Hybrid Digital Coordination</span>
+          </div>
+        </div>
+
+        <div class="metric-item reveal">
+          <span class="metric-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </span>
+          <div>
+            <strong class="metric-value">Eco-Smart</strong>
+            <span class="metric-label">Food Waste Monitoring</span>
+          </div>
+        </div>
+
+        <div class="metric-item reveal">
+          <span class="metric-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </span>
+          <div>
+            <strong class="metric-value">Jaipur Hub</strong>
+            <span class="metric-label">Serving All Rajasthan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         4. THE SKITHEVENTS EDGE (WHY US)
+    ========================== -->
+    <section class="section why-us-section" id="why-us">
+      <div class="container">
+        <div class="why-us-split">
+          <div class="why-visual reveal">
+            <div class="visual-frame">
+              <img
+                src="assets/why-us-showcase.jpg"
+                alt="Symmetrical royal Indian palace courtyard archway draped in silk and floral garlands at night"
+                loading="lazy"
+              />
+              <div class="visual-floating-badge">
+                <span class="dot-live" aria-hidden="true"></span>
+                <span>Safety • Coordination • Sustainability</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="why-intro reveal">
+            <span class="section-eyebrow">THE SKITHEVENTS EDGE</span>
+            <h2 class="section-title text-left">Because Every Detail Matters</h2>
+            <p class="why-copy">
+              Most events get stressful because of scattered vendors, unclear pricing, and overlooked safety or food waste. SKITHEVENTS solves every real-world event problem with a modern hybrid model—combining digital clarity with dedicated on-ground care.
+            </p>
+            <ul class="why-checklist">
+              <li>
+                <span class="check-circle" aria-hidden="true">✓</span>
+                Single point of contact from kickoff to wrap-up
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true">✓</span>
+                Verified Jaipur vendor network &amp; transparent quotes
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true">✓</span>
+                Dedicated safety readiness &amp; sustainable planning
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true">✓</span>
+                Flexible execution designed around your exact budget
+              </li>
+            </ul>
+            <button type="button" class="btn btn-gold open-modal-btn" data-context="Why Us Consultation">
+              <span>Talk to Our Planners</span>
+              <span class="btn-circle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Distinct USP Feature Cards -->
+        <div class="edge-grid">
+          <article class="edge-card reveal">
+            <span class="edge-number">01</span>
+            <div class="edge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </div>
+            <h3 class="edge-title">Centralized Event Coordination</h3>
+            <p class="edge-desc">
+              No more juggling multiple vendors or endless follow-ups. We synchronize venues, decor, photography, and catering seamlessly.
+            </p>
+          </article>
+
+          <article class="edge-card reveal">
+            <span class="edge-number">02</span>
+            <div class="edge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12h6M12 9v6" />
+              </svg>
+            </div>
+            <h3 class="edge-title">Medical Emergency Preparedness</h3>
+            <p class="edge-desc">
+              Dedicated medical support planning, safety kits, and emergency contacts at every event so your guests celebrate with peace of mind.
+            </p>
+          </article>
+
+          <article class="edge-card reveal">
+            <span class="edge-number">03</span>
+            <div class="edge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </div>
+            <h3 class="edge-title">Smart Food Waste Monitoring</h3>
+            <p class="edge-desc">
+              Sustainable planning to minimize excess food and plate waste through smarter guest forecasting and mindful catering coordination.
+            </p>
+          </article>
+
+          <article class="edge-card reveal">
+            <span class="edge-number">04</span>
+            <div class="edge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20V10M18 20V4M6 20v-4" />
+              </svg>
+            </div>
+            <h3 class="edge-title">Digital Budget &amp; Task Management</h3>
+            <p class="edge-desc">
+              Transparent pricing with zero hidden costs. Track deliverables, vendor timelines, and every rupee allocated clearly.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         5. PRICING & PACKAGES SECTION
+    ========================== -->
+    <section class="section packages-section" id="packages">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">PRICING &amp; PACKAGES</span>
+          <h2 class="section-title">Every Celebration. Every Budget.</h2>
+          <p class="section-subtitle">
+            No rigid templates or hidden charges. Choose a tier and get a personalized quote tailored to your event size, venue, and vision.
+          </p>
+        </div>
+
+        <div class="packages-grid">
+          <!-- Tier 1: Budget-Friendly -->
+          <article class="package-card reveal">
+            <div class="package-header">
+              <span class="package-tier">Tier 01</span>
+              <h3 class="package-name">Budget-Friendly</h3>
+              <p class="package-price">Starting from ₹<span>Custom</span></p>
+              <p class="package-summary">Essential decoration &amp; basic coordination.</p>
+            </div>
+            <ul class="package-features">
+              <li><span class="feat-check" aria-hidden="true">✓</span> Creative balloon &amp; essential backdrop decor</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Basic event timeline &amp; setup support</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Transparent itemized cost sheet</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Ideal for intimate home &amp; small parties</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-outline btn-full open-modal-btn"
+              data-context="Budget-Friendly Package"
+            >
+              <span>Get Custom Quote</span>
+            </button>
+          </article>
+
+          <!-- Tier 2: Standard (Popular) -->
+          <article class="package-card package-featured reveal">
+            <span class="popular-badge">Most Popular</span>
+            <div class="package-header">
+              <span class="package-tier">Tier 02</span>
+              <h3 class="package-name">Standard</h3>
+              <p class="package-price">Starting from ₹<span>Custom</span></p>
+              <p class="package-summary">Complete event setup, decor &amp; vendor management.</p>
+            </div>
+            <ul class="package-features">
+              <li><span class="feat-check" aria-hidden="true">✓</span> Complete theme decor &amp; lighting design</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Centralized vendor &amp; catering coordination</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Smart food waste estimation checklist</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Dedicated coordinator on event day</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-gold btn-full open-modal-btn"
+              data-context="Standard Package"
+            >
+              <span>Get Custom Quote</span>
+              <span class="btn-circle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </button>
+          </article>
+
+          <!-- Tier 3: Premium -->
+          <article class="package-card reveal">
+            <div class="package-header">
+              <span class="package-tier">Tier 03</span>
+              <h3 class="package-name">Premium</h3>
+              <p class="package-price">Custom <span>Quote</span></p>
+              <p class="package-summary">End-to-end luxury execution, medical safety readiness &amp; full on-ground team.</p>
+            </div>
+            <ul class="package-features">
+              <li><span class="feat-check" aria-hidden="true">✓</span> Signature luxury floral &amp; stage production</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Full medical safety kit &amp; emergency readiness</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Live digital task &amp; budget tracking</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Dedicated full on-ground management team</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-outline btn-full open-modal-btn"
+              data-context="Premium Package"
+            >
+              <span>Get Custom Quote</span>
+            </button>
+          </article>
+
+          <!-- Tier 4: Customized -->
+          <article class="package-card reveal">
+            <div class="package-header">
+              <span class="package-tier">Tier 04</span>
+              <h3 class="package-name">Customized (Any Budget)</h3>
+              <p class="package-price">Tailored <span>to You</span></p>
+              <p class="package-summary">Tailored package built around your exact needs.</p>
+            </div>
+            <ul class="package-features">
+              <li><span class="feat-check" aria-hidden="true">✓</span> Pick only the services you actually need</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Flexible scaling for college, family &amp; corporate</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Optional safety &amp; sustainability add-ons</li>
+              <li><span class="feat-check" aria-hidden="true">✓</span> Built directly around your target budget</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-outline btn-full open-modal-btn"
+              data-context="Customized Any-Budget Package"
+            >
+              <span>Get Custom Quote</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         6. MEET OUR TEAM SECTION
+    ========================== -->
+    <section class="section team-section" id="team">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">ABOUT TEAM</span>
+          <h2 class="section-title">Meet Our Team</h2>
+          <p class="section-subtitle">
+            Passionate creators, technologists, and brand builders united to redefine event management in Jaipur.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Sanjay Kumar -->
+          <article class="team-card reveal">
+            <!-- Replace avatar div below with <img> when ready -->
+            <div class="team-avatar" aria-hidden="true">
+              <span class="avatar-ring"></span>
+              <span class="avatar-initials">SK</span>
+            </div>
+            <span class="team-role">Founder</span>
+            <h3 class="team-name">Sanjay Kumar</h3>
+            <p class="team-bio">
+              Event Planning, Creative Setup &amp; Balloon Artist with 2+ years of hands-on experience turning celebrations into memorable experiences.
+            </p>
+            <div class="team-tags">
+              <span>Event Planning</span>
+              <span>Balloon Artist</span>
+            </div>
+          </article>
+
+          <!-- Shivam Kumar -->
+          <article class="team-card reveal">
+            <!-- Replace avatar div below with <img> when ready -->
+            <div class="team-avatar" aria-hidden="true">
+              <span class="avatar-ring"></span>
+              <span class="avatar-initials">SK</span>
+            </div>
+            <span class="team-role">Co-Founder</span>
+            <h3 class="team-name">Shivam Kumar</h3>
+            <p class="team-bio">
+              Leading Technology &amp; Digital Platform development to bring seamless hybrid coordination, transparent budgeting, and smart workflows to every event.
+            </p>
+            <div class="team-tags">
+              <span>Technology</span>
+              <span>Digital Platform</span>
+            </div>
+          </article>
+
+          <!-- Sidharth Yadav -->
+          <article class="team-card reveal">
+            <!-- Replace avatar div below with <img> when ready -->
+            <div class="team-avatar" aria-hidden="true">
+              <span class="avatar-ring"></span>
+              <span class="avatar-initials">SY</span>
+            </div>
+            <span class="team-role">Marketing &amp; Branding Manager</span>
+            <h3 class="team-name">Sidharth Yadav</h3>
+            <p class="team-bio">
+              Driving Branding, Promotion &amp; Outreach—connecting families, colleges, and communities across Jaipur with the SKITHEVENTS experience.
+            </p>
+            <div class="team-tags">
+              <span>Branding</span>
+              <span>Outreach</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mid-Page Conversion Banner -->
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-banner-glow" aria-hidden="true"></div>
+          <div class="cta-banner-content">
+            <span class="eyebrow-pill small">JAIPUR • RAJASTHAN</span>
+            <h2 class="cta-banner-title">Ready to Plan Your Next Event?</h2>
+            <p class="cta-banner-text">
+              Share your vision and target budget—we will send back a transparent, tailored celebration plan.
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <button type="button" class="btn btn-gold open-modal-btn" data-context="Banner Quote Request">
+              <span>Get a Free Quote</span>
+              <span class="btn-circle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </button>
+            <a
+              href="https://wa.me/919279269357?text=Hi%20SKITHEVENTS!%20I%20would%20like%20to%20plan%20an%20event%20in%20Jaipur."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              <span>WhatsApp Us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         7. INTERACTIVE INQUIRY / CONTACT SECTION
+    ========================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">GET IN TOUCH</span>
+          <h2 class="section-title">Start Planning Your Celebration</h2>
+          <p class="section-subtitle">
+            Tell us a few details about your upcoming event and our Jaipur team will connect with you promptly.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Direct Contact Info -->
+          <div class="contact-info-panel reveal">
+            <h3 class="info-panel-title">Direct Contact</h3>
+            <p class="info-panel-desc">
+              Prefer a quick call or WhatsApp chat? Reach out directly—we are happy to brainstorm ideas for any celebration and any budget.
+            </p>
+
+            <div class="contact-cards-list">
+              <a href="tel:+919279269357" class="contact-info-card">
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-card-label">Phone / WhatsApp</span>
+                  <strong class="contact-card-value">+91 9279269357</strong>
+                </div>
+              </a>
+
+              <a href="mailto:radhesanjay03@gmail.com" class="contact-info-card">
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-card-label">Email</span>
+                  <strong class="contact-card-value">radhesanjay03@gmail.com</strong>
+                </div>
+              </a>
+
+              <div class="contact-info-card">
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-card-label">Location</span>
+                  <strong class="contact-card-value">Jaipur, Rajasthan</strong>
+                </div>
+              </div>
+
+              <a href="https://www.skithevents.in" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-card-label">Website</span>
+                  <strong class="contact-card-value">www.skithevents.in</strong>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Event Inquiry Form -->
+          <div class="contact-form-panel reveal">
+            <form id="inquiryForm" class="inquiry-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contactName">Full Name <span class="req">*</span></label>
+                  <input type="text" id="contactName" name="name" placeholder="e.g., Rahul Sharma" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="contactPhone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="contactPhone" name="phone" placeholder="+91 98765 43210" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEventType">Event Type <span class="req">*</span></label>
+                  <select id="contactEventType" name="eventType" required>
+                    <option value="">Select event type</option>
+                    <option value="Birthday">Birthday</option>
+                    <option value="Wedding/Anniversary">Wedding/Anniversary</option>
+                    <option value="College/Social">College/Social</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactBudget">Expected Budget (in ₹)</label>
+                  <input type="text" id="contactBudget" name="budget" placeholder="e.g., ₹25,000 – ₹1,00,000" />
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="contactDate">Event Date</label>
+                  <input type="date" id="contactDate" name="eventDate" />
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="contactMessage">Message / Event Vision</label>
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows="4"
+                    placeholder="Share your venue preference, guest count, theme ideas, or any special safety/sustainability requests..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="form-error" id="contactFormError" role="alert" aria-live="polite"></div>
+
+              <button type="submit" class="btn btn-gold btn-full">
+                <span>Submit Event Inquiry</span>
+                <span class="btn-circle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </button>
+            </form>
+
+            <!-- Success State with instant WhatsApp handoff -->
+            <div class="form-success" id="contactFormSuccess" hidden>
+              <div class="success-icon" aria-hidden="true">✓</div>
+              <h3>Thank You! Inquiry Received</h3>
+              <p id="contactSuccessSummary">
+                Our SKITHEVENTS team in Jaipur will reach out shortly with a customized, transparent plan.
+              </p>
+              <div class="success-actions">
+                <a
+                  id="contactWhatsAppLink"
+                  href="https://wa.me/919279269357"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-gold"
+                >
+                  <span>Send on WhatsApp Now</span>
+                </a>
+                <button type="button" class="btn btn-outline" id="contactResetBtn">
+                  Submit Another Inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       8. FOOTER
+  ========================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <span class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 3L31 18L18 33L5 18L18 3Z" stroke="url(#goldGradFooter)" stroke-width="1.6" />
+              <circle cx="18" cy="18" r="2.6" fill="#e5c16e" />
+              <defs>
+                <linearGradient id="goldGradFooter" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f3d991" />
+                  <stop offset="1" stop-color="#c99b3b" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-wordmark">
+            <span class="brand-name">SKITHEVENTS</span>
+            <span class="brand-tagline">PLAN • ORGANISE • CELEBRATE</span>
+          </span>
+        </a>
+        <p class="footer-summary">
+          Jaipur's modern hybrid event management platform built on safety, seamless coordination, and sustainability. One Platform. Every Celebration. Every Budget.
+        </p>
+        <div class="social-links" aria-label="Social Media Links">
+          <a href="#" class="social-link" aria-label="SKITHEVENTS Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="SKITHEVENTS Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="SKITHEVENTS LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="SKITHEVENTS YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#team">About Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Our Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Birthday Celebrations</a></li>
+          <li><a href="#services">Wedding &amp; Anniversary Events</a></li>
+          <li><a href="#services">College &amp; Social Events</a></li>
+          <li><a href="#services">Vendor &amp; Catering Coordination</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact Us</h4>
+        <ul class="footer-contact-list">
+          <li><a href="tel:+919279269357">+91 9279269357</a></li>
+          <li><a href="mailto:radhesanjay03@gmail.com">radhesanjay03@gmail.com</a></li>
+          <li>Jaipur, Rajasthan</li>
+          <li><a href="https://www.skithevents.in" target="_blank" rel="noopener noreferrer">www.skithevents.in</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 SKITHEVENTS. All Rights Reserved.</p>
+      <p>PLAN • ORGANISE • CELEBRATE • Jaipur, Rajasthan</p>
+    </div>
+  </footer>
+
+  <!-- =========================
+       QUICK INQUIRY MODAL
+  ========================== -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close inquiry modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">QUICK INQUIRY</span>
+        <h2 id="modalTitle" class="modal-title">Plan Your Event with SKITHEVENTS</h2>
+        <p class="modal-subtitle" id="modalContextBadge">Tell us about your celebration and get a custom quote.</p>
+      </div>
+
+      <form id="modalInquiryForm" class="inquiry-form" novalidate>
+        <input type="hidden" id="modalContextInput" name="context" value="General Event Planning" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="modalName">Full Name <span class="req">*</span></label>
+            <input type="text" id="modalName" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="modalPhone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="modalPhone" name="phone" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label for="modalEventType">Event Type <span class="req">*</span></label>
+            <select id="modalEventType" name="eventType" required>
+              <option value="">Select event type</option>
+              <option value="Birthday">Birthday</option>
+              <option value="Wedding/Anniversary">Wedding/Anniversary</option>
+              <option value="College/Social">College/Social</option>
+              <option value="Corporate">Corporate</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modalBudget">Expected Budget (in ₹)</label>
+            <input type="text" id="modalBudget" name="budget" placeholder="e.g., ₹50,000" />
+          </div>
+          <div class="form-group form-group-full">
+            <label for="modalDate">Event Date</label>
+            <input type="date" id="modalDate" name="eventDate" />
+          </div>
+        </div>
+        <div class="form-error" id="modalFormError" role="alert" aria-live="polite"></div>
+        <button type="submit" class="btn btn-gold btn-full">
+          <span>Continue to WhatsApp Quote</span>
+          <span class="btn-circle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================
+       REUSABLE PACKAGES & SETUPS MODAL
+       (Works for Birthday now; easily reused for Wedding, College, etc.)
+  ========================== -->
+  <div
+    class="setups-modal-backdrop"
+    id="setupsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="setupsModalTitle"
+    hidden
+  >
+    <div class="setups-modal-dialog">
+      <!-- Sticky Top Header -->
+      <div class="setups-modal-header">
+        <div class="setups-header-left">
+          <button type="button" class="setups-back-btn" id="setupsBackBtn">
+            <span aria-hidden="true">←</span>
+            <span>Back to Services</span>
+          </button>
+          <div>
+            <span class="section-eyebrow setups-eyebrow" id="setupsModalEyebrow">BIRTHDAY CELEBRATIONS</span>
+            <h2 id="setupsModalTitle" class="setups-modal-title">Birthday Packages &amp; Setups</h2>
+            <p class="setups-modal-subtitle" id="setupsModalSubtitle">
+              Explore real setups crafted for every budget in Jaipur. Select any design to auto-fill your quote or chat on WhatsApp.
+            </p>
+          </div>
+        </div>
+        <button type="button" class="modal-close setups-close-btn" id="setupsCloseBtn" aria-label="Close setups gallery">×</button>
+      </div>
+
+      <!-- Sticky Budget Filter Tabs -->
+      <div class="setups-filter-bar" role="tablist" aria-label="Filter setups by budget" id="setupsFilterBar">
+        <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+          All Setups <span class="filter-count" data-count="all">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="budget" role="tab" aria-selected="false">
+          Under ₹3,000 <small>Budget-Friendly</small> <span class="filter-count" data-count="budget">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="standard" role="tab" aria-selected="false">
+          ₹3,000 – ₹8,000 <small>Standard</small> <span class="filter-count" data-count="standard">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="premium" role="tab" aria-selected="false">
+          ₹8,000+ <small>Premium / Grand</small> <span class="filter-count" data-count="premium">0</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Cards Grid -->
+      <div class="setups-modal-body">
+        <div class="setups-grid" id="setupsGrid"></div>
+        <p class="setups-note">
+          * Starting prices are indicative for Jaipur city limits and include standard setup. Balloon colors, neon messages, cutouts &amp; themes can be fully customized to your budget.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       IMAGE LIGHTBOX
+  ========================== -->
+  <div
+    class="lightbox-backdrop"
+    id="imageLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    hidden
+  >
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close full image view">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Previous setup image">‹</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next setup image">›</button>
+
+    <div class="lightbox-content">
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+        <span class="lightbox-price-badge" id="lightboxPrice"></span>
+      </div>
+      <div class="lightbox-meta">
+        <div>
+          <h3 id="lightboxTitle" class="lightbox-title"></h3>
+          <p id="lightboxDesc" class="lightbox-desc"></p>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-gold btn-sm" id="lightboxSelectBtn">
+            <span>Select This Setup</span>
+          </button>
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-sm"
+            id="lightboxWhatsAppBtn"
+          >
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       FLOATING WHATSAPP BUTTON
+  ========================== -->
+  <a
+    href="https://wa.me/919279269357?text=Hi%20SKITHEVENTS!%20I%20am%20interested%20in%20planning%20an%20event%20in%20Jaipur."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with SKITHEVENTS on WhatsApp (+91 9279269357)"
+    title="Chat on WhatsApp"
+  >
+    <span class="whatsapp-pulse" aria-hidden="true"></span>
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16.004 3C8.82 3 3 8.82 3 16.004c0 2.29.598 4.525 1.734 6.494L3 29l6.678-1.75A12.94 12.94 0 0 0 16.004 29C23.188 29 29 23.188 29 16.004S23.188 3 16.004 3Zm0 23.62c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.96 1.04 1.06-3.86-.27-.4A10.58 10.58 0 0 1 5.38 16c0-5.86 4.77-10.62 10.62-10.62 5.86 0 10.62 4.76 10.62 10.62 0 5.85-4.76 10.62-10.62 10.62Zm5.82-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.08 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z" />
+    </svg>
+    <span class="whatsapp-tooltip">Chat with us</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
