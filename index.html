@@ -308,7 +308,7 @@
             <div class="service-card-media">
               <img src="assets/service-wedding.jpg" alt="Elegant Indian wedding floral mandap and candlelit decor in Jaipur" loading="lazy" />
               <div class="service-media-fade"></div>
-              <span class="service-card-tag">Royal &amp; Intimate Setups</span>
+              <span class="service-card-tag service-card-tag-cta">Choose Wedding or Anniversary →</span>
             </div>
           </article>
 
@@ -712,7 +712,8 @@
         <div class="gallery-filters" role="tablist" aria-label="Filter Event Gallery" id="galleryFilters">
           <button type="button" class="filter-tab active" data-gal-filter="all" data-i18n="gallery.all">All</button>
           <button type="button" class="filter-tab" data-gal-filter="birthdays" data-i18n="gallery.birthdays">Birthdays</button>
-          <button type="button" class="filter-tab" data-gal-filter="weddings" data-i18n="gallery.weddings">Weddings &amp; Anniversaries</button>
+          <button type="button" class="filter-tab" data-gal-filter="weddings" data-i18n="gallery.weddingsOnly">Weddings</button>
+          <button type="button" class="filter-tab" data-gal-filter="anniversaries" data-i18n="gallery.anniversaries">Anniversaries</button>
           <button type="button" class="filter-tab" data-gal-filter="college" data-i18n="gallery.college">College &amp; Social</button>
         </div>
 
@@ -1444,6 +1445,106 @@
     </svg>
     <span class="whatsapp-tooltip">Chat with us</span>
   </a>
+
+  <!-- =========================
+       ENTRY WELCOME LOGIN / REGISTER MODAL (Once per session for guests)
+  ========================== -->
+  <div class="modal-backdrop" id="welcomeAuthModal" role="dialog" aria-modal="true" aria-labelledby="welcomeAuthTitle" hidden>
+    <div class="modal-dialog welcome-modal-dialog">
+      <button type="button" class="modal-close" id="welcomeCloseBtn" aria-label="Continue as guest">×</button>
+      <div class="welcome-brand">
+        <span class="logo-mark-wrap logo-mark-sm" aria-hidden="true">
+          <img src="assets/logo.png" alt="SKITHEVENTS" class="logo-mark-img" />
+          <span class="logo-sheen"></span>
+        </span>
+        <div>
+          <h2 id="welcomeAuthTitle" class="modal-title" style="font-size:1.45rem;margin-bottom:0.1rem" data-i18n="welcome.title">Welcome to SKITHEVENTS</h2>
+          <p class="modal-subtitle" data-i18n="welcome.subtitle">Sign in or register for bookings, budgets &amp; exclusive festive offers.</p>
+        </div>
+      </div>
+
+      <div class="welcome-tabs" role="tablist">
+        <button type="button" class="welcome-tab active" data-wtab="login" role="tab" aria-selected="true" data-i18n="welcome.loginTab">Login</button>
+        <button type="button" class="welcome-tab" data-wtab="register" role="tab" aria-selected="false" data-i18n="welcome.registerTab">Register</button>
+      </div>
+
+      <!-- Login Tab -->
+      <form id="welcomeLoginForm" class="inquiry-form">
+        <div class="form-group"><label data-i18n="welcome.email">Email</label><input type="email" id="wlEmail" placeholder="you@example.com" required /></div>
+        <div class="form-group" style="margin-top:0.75rem"><label data-i18n="welcome.password">Password</label><input type="password" id="wlPass" placeholder="••••••••" required /></div>
+        <div class="form-error" id="wlErr"></div>
+        <button type="submit" class="btn btn-gold btn-full" data-i18n="welcome.loginBtn">Login</button>
+        <div class="auth-links" style="margin-top:0.85rem">
+          <a href="#/forgot-password" id="wlForgotLink" data-i18n="welcome.forgot">Forgot password?</a>
+          <button type="button" class="guest-skip-link" id="welcomeGuestBtn1" data-i18n="welcome.guest">Continue as Guest →</button>
+        </div>
+      </form>
+
+      <!-- Register Tab -->
+      <form id="welcomeRegisterForm" class="inquiry-form" hidden>
+        <div class="form-grid">
+          <div class="form-group"><label data-i18n="form.name">Full Name</label><input type="text" id="wrName" placeholder="Rahul Sharma" required /></div>
+          <div class="form-group"><label data-i18n="form.phone">Phone</label><input type="tel" id="wrPhone" placeholder="+91 98765 43210" required /></div>
+          <div class="form-group form-group-full"><label data-i18n="welcome.email">Email</label><input type="email" id="wrEmail" placeholder="you@example.com" required /></div>
+          <div class="form-group form-group-full"><label data-i18n="welcome.password">Password (min 6 chars)</label><input type="password" id="wrPass" minlength="6" placeholder="Create password" required /></div>
+        </div>
+        <label class="consent-check">
+          <input type="checkbox" id="wrConsent" checked />
+          <span data-i18n="welcome.consent">Send me exclusive offers, festive discounts &amp; event deals via email.</span>
+        </label>
+        <div class="form-error" id="wrErr"></div>
+        <button type="submit" class="btn btn-gold btn-full" data-i18n="welcome.registerBtn">Create Free Account</button>
+        <div class="auth-links" style="margin-top:0.85rem;justify-content:center">
+          <button type="button" class="guest-skip-link" id="welcomeGuestBtn2" data-i18n="welcome.guest">Continue as Guest →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================
+       WEDDING VS ANNIVERSARY SPLIT MODAL
+  ========================== -->
+  <div class="modal-backdrop" id="weddingSplitModal" role="dialog" aria-modal="true" aria-labelledby="wsModalTitle" hidden>
+    <div class="modal-dialog split-modal-dialog">
+      <button type="button" class="modal-close" id="wsCloseBtn" aria-label="Close">×</button>
+      <div class="modal-header" style="margin-bottom:1.25rem">
+        <span class="section-eyebrow" data-i18n="ws.eyebrow">CHOOSE YOUR CELEBRATION</span>
+        <h2 id="wsModalTitle" class="modal-title" data-i18n="ws.title">Wedding &amp; Anniversary Celebrations</h2>
+        <p class="modal-subtitle" data-i18n="ws.subtitle">Select the celebration type to explore dedicated packages, themes, and customized booking.</p>
+      </div>
+      <div class="split-cards-grid">
+        <article class="split-choice-card">
+          <div class="split-card-img"><img src="assets/service-wedding.jpg" alt="Wedding Events in Jaipur" loading="lazy" /></div>
+          <div class="split-card-body">
+            <span class="section-eyebrow" style="margin-bottom:0.25rem" data-i18n="ws.wedTag">GRAND &amp; ROYAL</span>
+            <h3 class="split-card-title" data-i18n="ws.wedTitle">Wedding Events</h3>
+            <p class="split-card-desc" data-i18n="ws.wedDesc">Dedicated wedding decor, varmala/mandap setups, haldi/mehendi/sangeet planning, catering &amp; vendor coordination.</p>
+            <ul class="split-list">
+              <li data-i18n="ws.wedL1">Mandap, Varmala &amp; Floral Stages</li>
+              <li data-i18n="ws.wedL2">Haldi, Mehendi &amp; Sangeet Themes</li>
+              <li data-i18n="ws.wedL3">End-to-End Vendor &amp; Safety Management</li>
+            </ul>
+            <button type="button" class="btn btn-gold btn-full" id="chooseWeddingBtn" data-i18n="ws.wedCta">Plan Wedding Event →</button>
+          </div>
+        </article>
+
+        <article class="split-choice-card">
+          <div class="split-card-img"><img src="assets/why-us-showcase.jpg" alt="Anniversary Celebrations in Jaipur" loading="lazy" /></div>
+          <div class="split-card-body">
+            <span class="section-eyebrow" style="margin-bottom:0.25rem" data-i18n="ws.annTag">INTIMATE &amp; ELEGANT</span>
+            <h3 class="split-card-title" data-i18n="ws.annTitle">Anniversary Celebrations</h3>
+            <p class="split-card-desc" data-i18n="ws.annDesc">Candlelight &amp; floral setups, room/terrace decor, silver/golden jubilee themes, cake &amp; photography add-ons.</p>
+            <ul class="split-list">
+              <li data-i18n="ws.annL1">Candlelight, Terrace &amp; Room Decor</li>
+              <li data-i18n="ws.annL2">1st, 25th Silver &amp; 50th Golden Jubilee</li>
+              <li data-i18n="ws.annL3">Custom Cake, Music &amp; Photo Add-ons</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full" id="chooseAnniversaryBtn" data-i18n="ws.annCta">Plan Anniversary →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
 
   <!-- Platform SPA Overlay Container for #/login, #/signup, #/forgot-password, #/reset-password, #/profile, #/dashboard, #/book, #/budget-planner, #/admin -->
   <div id="platformView" class="platform-view" hidden></div>
