@@ -139,10 +139,10 @@
   ---------------------------- */
   const GALLERY_ITEMS = [
     { img: "assets/birthday/birthday-02.jpg", cat: "birthdays", label: "Birthdays", title: "Royal Butterfly & Marquee Ring", ctx: "Birthday" },
-    { img: "assets/service-wedding.jpg", cat: "weddings", label: "Weddings & Anniversaries", title: "Jaipur Courtyard Mandap", ctx: "Wedding/Anniversary" },
+    { img: "assets/service-wedding.jpg", cat: "weddings", label: "Weddings", title: "Jaipur Courtyard Mandap", ctx: "Wedding" },
     { img: "assets/service-college.jpg", cat: "college", label: "College & Social", title: "Cultural Fest Stage Night", ctx: "College/Social" },
     { img: "assets/birthday/birthday-01.jpg", cat: "birthdays", label: "Birthdays", title: "Rose Chrome Neon Ring", ctx: "Birthday" },
-    { img: "assets/why-us-showcase.jpg", cat: "weddings", label: "Weddings & Anniversaries", title: "Silk Archway Reception", ctx: "Wedding/Anniversary" },
+    { img: "assets/why-us-showcase.jpg", cat: "anniversaries", label: "Anniversaries", title: "Candlelight Silk Archway", ctx: "Anniversary" },
     { img: "assets/birthday/birthday-04.jpg", cat: "birthdays", label: "Birthdays", title: "Royal Blue Star Marquee", ctx: "Birthday" },
     { img: "assets/service-catering.jpg", cat: "college", label: "College & Social", title: "Luxury Banquet & Catering", ctx: "Corporate" },
     { img: "assets/birthday/birthday-12.jpg", cat: "birthdays", label: "Birthdays", title: "Dreamy Starry Night Setup", ctx: "Birthday" },
@@ -191,7 +191,7 @@
     selBtn.onclick = () => {
       lb.hidden = true;
       document.body.style.overflow = "";
-      pendingBookDraft = { category: item.cat === "weddings" ? "Wedding & Anniversary" : item.cat === "college" ? "College Fest / Social" : "Birthday Celebration", budget: "" };
+      pendingBookDraft = { category: item.cat === "weddings" ? "Wedding" : item.cat === "anniversaries" ? "Anniversary" : item.cat === "college" ? "College Fest / Social" : "Birthday", budget: "" };
       navigate("#/book");
     };
     lb.hidden = false;
@@ -355,6 +355,7 @@
       if (phone.replace(/\D/g, "").length < 10) { err.textContent = "Please enter a valid 10-digit phone number."; return; }
       try {
         const res = await authApi.signUp(email, pass, name, phone);
+        await subscribeEmailForOffers({ email, full_name: name, marketing_consent: true, source: "register" });
         if (res?.access_token) {
           await loadProfile(); renderNavAuth();
           toast("Account created successfully!");
@@ -421,6 +422,7 @@
         <form id="pProfileForm" class="inquiry-form">
           <div class="form-group"><label>Full Name</label><input type="text" id="prName" value="${esc(currentProfile?.full_name || "")}" required /></div>
           <div class="form-group" style="margin-top:0.85rem"><label>Phone Number</label><input type="tel" id="prPhone" value="${esc(currentProfile?.phone || "")}" required /></div>
+          <label class="consent-check"><input type="checkbox" id="prConsent" ${currentProfile?.marketing_consent ? "checked" : ""} /><span>Send me exclusive offers, festive discounts &amp; event deals via email.</span></label>
           <div class="form-error" id="prErr"></div>
           <button type="submit" class="btn btn-gold btn-full">Save Profile</button>
         </form>
@@ -435,6 +437,7 @@
           body: JSON.stringify({
             full_name: document.getElementById("prName").value.trim(),
             phone: document.getElementById("prPhone").value.trim(),
+            marketing_consent: Boolean(document.getElementById("prConsent").checked),
           }),
         });
         await loadProfile(); renderNavAuth();
@@ -571,12 +574,12 @@
           <div class="form-grid">
             <div class="form-group"><label>Customer Name *</label><input type="text" id="bkName" value="${esc(currentProfile?.full_name || "")}" required /></div>
             <div class="form-group"><label>Phone Number *</label><input type="tel" id="bkPhone" value="${esc(currentProfile?.phone || "")}" required /></div>
-            <div class="form-group">
-              <label>Event Category *</label>
-              <select id="bkCat" required>
-                ${["Birthday Celebration", "Wedding & Anniversary", "College Fest / Social", "Corporate Event", "Custom"].map((c) => `<option value="${c}" ${c === preCat ? "selected" : ""}>${c}</option>`).join("")}
-              </select>
-            </div>
+        <div class="form-group">
+          <label>Event Category *</label>
+          <select id="bkCat" required>
+            ${["Birthday", "Wedding", "Anniversary", "College/Social", "Corporate", "Custom"].map((c) => `<option value="${c}" ${c === preCat ? "selected" : ""}>${c}</option>`).join("")}
+          </select>
+        </div>
             <div class="form-group"><label>Event Date *</label><input type="date" id="bkDate" min="${today}" required /></div>
             <div class="form-group"><label>Location / Venue Area *</label><input type="text" id="bkLoc" required placeholder="e.g., Vaishali Nagar, Malviya Nagar, Jaipur" /></div>
             <div class="form-group"><label>Guest Count *</label><input type="number" id="bkGuests" min="1" value="50" required /></div>
@@ -826,6 +829,7 @@
       ["overview", "Overview"],
       ["bookings", "Bookings"],
       ["inquiries", "Quick Inquiries"],
+      ["subscribers", "Email Subscribers"],
       ["customers", "Customers"],
       ["services", "Services & Pricing"],
       ["reviews", "Reviews Moderation"],
@@ -851,6 +855,7 @@
       if (adminTab === "overview") await renderAdminOverview(body);
       else if (adminTab === "bookings") await renderAdminBookings(body);
       else if (adminTab === "inquiries") await renderAdminInquiries(body);
+      else if (adminTab === "subscribers") await renderAdminSubscribers(body);
       else if (adminTab === "customers") await renderAdminCustomers(body);
       else if (adminTab === "services") await renderAdminServices(body);
       else if (adminTab === "reviews") await renderAdminReviews(body);
@@ -939,6 +944,57 @@
         toast("Inquiry deleted");
         renderAdmin("inquiries");
       });
+    });
+  };
+
+  const renderAdminSubscribers = async (el) => {
+    const rows = await sbFetch("/rest/v1/email_subscribers?order=created_at.desc");
+    const opted = rows.filter((r) => r.marketing_consent);
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:1rem">
+        <h2 style="font-family:var(--font-display);font-size:1.65rem">Email Subscribers / Offers List (${rows.length})</h2>
+        <div class="p-row-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="copyEmailsBtn">Copy Opted-In Emails</button>
+          <button type="button" class="btn btn-gold btn-sm" id="exportSubsCsvBtn">Export CSV</button>
+        </div>
+      </div>
+      <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:1rem">
+        Use this opted-in list to send festive offers &amp; discounts via Brevo, Resend, or Mailchimp (keep SMTP keys in a Supabase Edge Function — never in frontend code).
+      </p>
+      ${!rows.length ? `<div class="p-empty">No email subscribers yet.</div>` : `
+        <div class="p-table-wrap"><table class="p-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Consent</th><th>Source</th><th>Date</th><th></th></tr></thead>
+          <tbody>${rows.map((r) => `<tr>
+            <td>${esc(r.full_name || "—")}</td>
+            <td><strong>${esc(r.email)}</strong></td>
+            <td><span class="status-pill ${r.marketing_consent ? "status-completed" : "status-cancelled"}">${r.marketing_consent ? "Opted In" : "No"}</span></td>
+            <td><small>${esc(r.source)}</small></td>
+            <td><small>${esc(String(r.created_at || "").slice(0, 10))}</small></td>
+            <td><button class="p-btn-mini danger" data-sub-del="${r.id}">Delete</button></td>
+          </tr>`).join("")}</tbody>
+        </table></div>`}`;
+    const copyBtn = document.getElementById("copyEmailsBtn");
+    if (copyBtn) copyBtn.onclick = () => {
+      const list = opted.map((r) => r.email).join(", ");
+      navigator.clipboard?.writeText(list);
+      toast(`Copied ${opted.length} opted-in email(s)!`);
+    };
+    const csvBtn = document.getElementById("exportSubsCsvBtn");
+    if (csvBtn) csvBtn.onclick = () => {
+      const hdr = ["full_name", "email", "marketing_consent", "source", "created_at"];
+      const csv = [hdr.join(","), ...rows.map((r) => hdr.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `skithevents-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      toast("Subscribers CSV exported!");
+    };
+    el.querySelectorAll("[data-sub-del]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("Remove this subscriber?")) return;
+        await sbFetch(`/rest/v1/email_subscribers?id=eq.${btn.dataset.subDel}`, { method: "DELETE" });
+        renderAdmin("subscribers");
+      };
     });
   };
 
@@ -1215,11 +1271,128 @@
     else closePlatformView();
   };
 
+  /* ---------------------------
+     Duplicate-Safe Email Subscriber Helper
+  ---------------------------- */
+  const subscribeEmailForOffers = async ({ email, full_name, marketing_consent = true, source = "register" }) => {
+    if (!email || !email.includes("@")) return;
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/email_subscribers`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          full_name: (full_name || "").trim(),
+          marketing_consent: Boolean(marketing_consent),
+          source,
+        }),
+      });
+    } catch { /* Silently ignore duplicates/network errors so signup never breaks */ }
+  };
+
+  /* ---------------------------
+     Welcome Login / Register Entry Modal (Once per session)
+  ---------------------------- */
+  const wModal = document.getElementById("welcomeAuthModal");
+  const closeWelcome = () => {
+    if (!wModal) return;
+    wModal.hidden = true;
+    document.body.style.overflow = "";
+    sessionStorage.setItem("skit_welcome_shown", "1");
+  };
+  if (wModal) {
+    ["welcomeCloseBtn", "welcomeGuestBtn1", "welcomeGuestBtn2"].forEach((id) => {
+      const b = document.getElementById(id);
+      if (b) b.addEventListener("click", closeWelcome);
+    });
+    const wlForgot = document.getElementById("wlForgotLink");
+    if (wlForgot) wlForgot.addEventListener("click", closeWelcome);
+    wModal.addEventListener("click", (e) => { if (e.target === wModal) closeWelcome(); });
+
+    const wTabs = wModal.querySelectorAll(".welcome-tab");
+    const wlForm = document.getElementById("welcomeLoginForm");
+    const wrForm = document.getElementById("welcomeRegisterForm");
+    wTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const isLogin = tab.dataset.wtab === "login";
+        wTabs.forEach((t) => { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", String(t === tab)); });
+        wlForm.hidden = !isLogin;
+        wrForm.hidden = isLogin;
+      });
+    });
+
+    wlForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("wlErr"); err.textContent = "";
+      try {
+        await authApi.signIn(document.getElementById("wlEmail").value.trim(), document.getElementById("wlPass").value);
+        closeWelcome();
+        toast("Welcome back to SKITHEVENTS!");
+      } catch (ex) { err.textContent = ex.message; }
+    });
+
+    wrForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("wrErr"); err.textContent = "";
+      const name = document.getElementById("wrName").value.trim();
+      const phone = document.getElementById("wrPhone").value.trim();
+      const email = document.getElementById("wrEmail").value.trim();
+      const pass = document.getElementById("wrPass").value;
+      const consent = document.getElementById("wrConsent").checked;
+      if (phone.replace(/\D/g, "").length < 10) { err.textContent = "Please enter a valid 10-digit phone number."; return; }
+      try {
+        const res = await authApi.signUp(email, pass, name, phone);
+        if (consent) await subscribeEmailForOffers({ email, full_name: name, marketing_consent: true, source: "entry_modal" });
+        if (res?.access_token) { await loadProfile(); renderNavAuth(); }
+        closeWelcome();
+        toast(res?.access_token ? "Welcome! Account created." : "Verification email sent — check your inbox!");
+      } catch (ex) { err.textContent = ex.message; }
+    });
+  }
+
+  /* ---------------------------
+     Wedding vs Anniversary Split Modal
+  ---------------------------- */
+  const wsModal = document.getElementById("weddingSplitModal");
+  const wedCard = document.querySelector('.service-card[data-service="wedding"]');
+  const closeWs = () => { if (wsModal) { wsModal.hidden = true; document.body.style.overflow = ""; } };
+  if (wedCard && wsModal) {
+    wedCard.addEventListener("click", () => { wsModal.hidden = false; document.body.style.overflow = "hidden"; });
+    wedCard.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); wsModal.hidden = false; document.body.style.overflow = "hidden"; } });
+    document.getElementById("wsCloseBtn").addEventListener("click", closeWs);
+    wsModal.addEventListener("click", (e) => { if (e.target === wsModal) closeWs(); });
+    document.getElementById("chooseWeddingBtn").addEventListener("click", () => {
+      closeWs();
+      pendingBookDraft = { category: "Wedding", budget: "" };
+      navigate("#/book");
+    });
+    document.getElementById("chooseAnniversaryBtn").addEventListener("click", () => {
+      closeWs();
+      pendingBookDraft = { category: "Anniversary", budget: "" };
+      navigate("#/book");
+    });
+  }
+
   window.addEventListener("hashchange", handleRoute);
 
   (async () => {
     if (authSession?.access_token) await loadProfile();
     renderNavAuth();
     handleRoute();
+    // Show Welcome Login/Register prompt once per session for logged-out visitors
+    if (!currentUser && wModal && !sessionStorage.getItem("skit_welcome_shown") && !window.location.hash.startsWith("#/")) {
+      setTimeout(() => {
+        if (!currentUser && !sessionStorage.getItem("skit_welcome_shown") && !window.location.hash.startsWith("#/")) {
+          wModal.hidden = false;
+          document.body.style.overflow = "hidden";
+          sessionStorage.setItem("skit_welcome_shown", "1");
+        }
+      }, 900);
+    }
   })();
 })();
